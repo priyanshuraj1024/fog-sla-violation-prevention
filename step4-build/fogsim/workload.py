@@ -77,11 +77,12 @@ def _scaled_arrivals(starts, work, load, capacity):
 
 
 def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
-                  n=TASKS_PER_RUN, cloud_delay=None, jitter=0.0):
+                  n=TASKS_PER_RUN, cloud_delay=None, jitter=0.0, draw=0):
     """kind: 'synthetic', 'trace' or 'tracelog'. For the trace, `seed` picks a block of
     invocations. 'tracelog' is the same task stream, but schedulers know each function's
     mean and variation from a log-normal fit instead of the plain average and SD."""
-    rng = np.random.default_rng([seed, 11])
+    # `draw` gives new deadlines, data sizes and added noise for the same trace block
+    rng = np.random.default_rng([seed, 11, draw] if draw else [seed, 11])
     half = n // 2
     capacity = sum(cfg.fog_speeds)
     if kind == "synthetic":

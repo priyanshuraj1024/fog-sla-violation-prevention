@@ -15,7 +15,8 @@ class SystemConfig:
     cloud_share_cap: float | None = 0.20  # largest long-run share sent to the cloud
     cap_burst: float = 10.0              # tasks that may exceed the cap briefly (assumption)
     dispatch_interval_s: float = 0.010   # assumption
-    theta: float = 0.02                  # risk threshold, chosen by scripts/tune_theta.py
+    theta: float = 0.02                  # risk threshold; tuned values are in results/thresholds_v1.json
+    rule: str = "A"                      # dispatch rule, A or B (test plan, Section 5.2)
     fog_power_w: tuple = (80.0, 200.0)   # active power of the slowest and fastest node
     idle_power_ratio: float = 0.65
     cloud_price_per_s: float = 1.0       # relative units (assumption)

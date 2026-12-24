@@ -34,6 +34,8 @@ class RunSpec:
     cloud_delay: float = 0.06
     jitter: float = 0.0
     theta: float = SystemConfig.theta
+    rule: str = "A"
+    draw: int = 0
 
     @property
     def key(self):
@@ -63,7 +65,7 @@ def load_model(kind, training):
     return _models[kind, training]
 
 
-PLAIN = {"formulaplain": "formula", "learnedplain": "learned"}
+PLAIN = {"formulaplain": "formula", "learnedplain": "learned", "formulacalplain": "formulacal"}
 SIMPLE = {"leastloaded": P.LeastLoaded, "cloudonly": P.CloudOnly, "perfect": P.PerfectKnowledge,
           "formula": P.FormulaRisk, "roundrobin": B.RoundRobin, "greedy": B.GreedyFinish,
           "safe": B.SafeHeuristic, "fcfs": lambda: B.CentralQueue(False),
@@ -166,10 +168,12 @@ def run_one(spec):
             raise ValueError("the plain variants exist only beside the fitted trace statistics")
         kind, method = "trace", PLAIN[method]
     cfg = (SystemConfig(cloud_share_cap=None if spec.cap == "none" else float(spec.cap),
-                        cloud_delay_s=spec.cloud_delay, theta=spec.theta)
+                        cloud_delay_s=spec.cloud_delay, theta=spec.theta,
+                        rule=spec.rule)
            .with_fog_nodes(spec.fog_nodes))
     workload = make_workload(kind, spec.condition, spec.seed, spec.load, cfg,
-                             load_trace() if kind != "synthetic" else None, jitter=spec.jitter)
+                             load_trace() if kind != "synthetic" else None, jitter=spec.jitter,
+                             draw=spec.draw)
     policy = make_policy(method, kind, spec.training, spec.seed)
     sim = Simulation(workload, policy, cfg, use_cap=policy.uses_cap).run()
     return asdict(spec) | measure(sim)

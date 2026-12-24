@@ -61,6 +61,11 @@ class Trace:
             raise RuntimeError("days 8-14 stay closed until the code is frozen (results/FREEZE.md)")
         return self._test, self._test_blocks[seed] * self.block_size
 
+    def block_numbers(self, seeds):
+        """Position in time of each seed's block."""
+        known = self._week1_blocks | self._test_blocks
+        return np.array([known[s] for s in seeds])
+
     def block(self, seed, n):
         data, i = self._slice(seed, n)
         return tuple(a[i:i + n].copy() for a in data)

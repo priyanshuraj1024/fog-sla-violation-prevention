@@ -75,6 +75,15 @@ def dispatch_rule(risk, mean, theta, cloud_allowed, fog_nodes=None):
     return c if risk[c] < risk[fog] else fog
 
 
+def finish_rule(risk, finish, theta, targets):
+    """Rule B: earliest estimated finish among targets with a risk below theta; if there is
+    none, the lowest risk."""
+    safe = [i for i in targets if risk[i] < theta]
+    if safe:
+        return min(safe, key=finish.__getitem__)
+    return min(targets, key=lambda i: (risk[i], finish[i]))
+
+
 class RiskPolicy(Policy):
     """Base: dispatch rule on self.risk(). Tracks outcomes when a subclass needs them."""
     needs_feedback = False
@@ -90,8 +99,11 @@ class RiskPolicy(Policy):
         formula = formula_risk(mean, variance, room)
         learned = self.model(features) if self.model else None
         risk = self.risk(features, learned, formula)
-        target = dispatch_rule(risk, mean, sim.cfg.theta, sim.cloud_allowed(),
-                               sim.usable_fog())
+        if sim.cfg.rule == "B":  # mean - room orders targets by estimated finish
+            target = finish_rule(risk, mean - room, sim.cfg.theta, sim.usable())
+        else:
+            target = dispatch_rule(risk, mean, sim.cfg.theta, sim.cloud_allowed(),
+                                   sim.usable_fog())
         target = self.probe(sim, target, learned, formula)
         if self.needs_feedback:
             self.expect(sim, k, target, learned, formula)
