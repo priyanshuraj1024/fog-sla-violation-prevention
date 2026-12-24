@@ -54,7 +54,9 @@ def _scaled_arrivals(starts, work, load, capacity):
 
 def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
                   n=TASKS_PER_RUN, cloud_delay=None):
-    """kind: 'synthetic' or 'trace'. For the trace, `seed` picks a block of invocations."""
+    """kind: 'synthetic', 'trace' or 'tracelog'. For the trace, `seed` picks a block of
+    invocations. 'tracelog' is the same task stream, but schedulers know each function's
+    mean and variation from a log-normal fit instead of the plain average and SD."""
     rng = np.random.default_rng([seed, 11])
     half = n // 2
     capacity = sum(cfg.fog_speeds)
@@ -64,7 +66,7 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
         estimate, cv, work, deadline = (np.concatenate(p) for p in zip(first, second))
         mean_work = 0.5 * (np.mean([1028, 4280]) + np.mean([100, 372])) / REFERENCE_MIPS
         gaps = rng.exponential(mean_work / (load * capacity), n)
-    elif kind == "trace":
+    elif kind in ("trace", "tracelog"):
         fid, starts, work = trace.block(seed, n)
         if condition == "C1":
             fid2, starts2, work2 = trace.other_mix_block(seed, n)
@@ -77,6 +79,8 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
             gaps = _scaled_arrivals(starts, work, load, capacity)
         estimate, cv = trace.mean[fid], trace.cv[fid]
         deadline = estimate * rng.uniform(1.5, 5.0, n) + 0.1
+        if kind == "tracelog":
+            estimate, cv = trace.log_mean[fid], trace.log_cv[fid]
     else:
         raise ValueError(kind)
     arrival = np.cumsum(gaps)

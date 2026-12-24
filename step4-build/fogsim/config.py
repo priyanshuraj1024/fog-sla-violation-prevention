@@ -41,8 +41,9 @@ class CheckConfig:
     margin: float = 0.02
     min_outcomes: int = 20
     probe_share: float = 0.0
-    recent_s: float = 30.0      # outcomes older than this do not count as recent when probing
+    recent_s: float = 30.0      # outcomes older than this do not count as recent (probing, shared_recent)
     shared_evidence: bool = False
+    shared_recent: bool = False  # share when a node lacks outcomes from the last recent_s
     full_feedback: bool = False
 
 

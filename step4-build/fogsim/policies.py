@@ -170,11 +170,13 @@ class SelfChecking(RiskPolicy):
                     self._update(i)
 
     def _update(self, i):
-        evidence = self.history[i]
+        evidence = self.recent(i) if self.check.shared_recent else self.history[i]
         if len(evidence) < self.check.min_outcomes:
             if not self.check.shared_evidence or i == len(self.history) - 1:
                 return
-            evidence = [h for node in self.history[:-1] for h in node]
+            fog = range(len(self.history) - 1)
+            evidence = [h for j in fog for h in (self.recent(j) if self.check.shared_recent
+                                                 else self.history[j])]
             if len(evidence) < self.check.min_outcomes:
                 return
         worse = sum(h[1] - h[2] for h in evidence) / len(evidence)

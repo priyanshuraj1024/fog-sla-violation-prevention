@@ -1,6 +1,6 @@
 """Train the learned risk for each workload from randomly dispatched runs.
 
-Usage: python scripts/train.py
+Usage: python scripts/train.py [synthetic] [trace] [tracelog]
 'nominal' models see only the nominal cloud delay (60 ms). 'varied' models see a cloud
 delay drawn from 20-400 ms in each run. Only the outcome on the chosen target is used."""
 import sys
@@ -27,7 +27,7 @@ def collect(kind, seeds, varied):
     for seed in seeds:
         delay = np.random.default_rng([seed, 47]).uniform(0.02, 0.4) if varied else None
         w = make_workload(kind, "C0", seed, LOADS[seed % 4],
-                          trace=load_trace() if kind == "trace" else None, cloud_delay=delay)
+                          trace=load_trace() if kind != "synthetic" else None, cloud_delay=delay)
         sim = Simulation(w, RandomDispatch(seed), use_cap=False).run()
         for k, (features, mean, variance, room) in sim.policy.features:
             i = sim.target[k]
@@ -39,7 +39,7 @@ def collect(kind, seeds, varied):
 
 def main():
     MODEL_DIR.mkdir(exist_ok=True)
-    for kind in ("synthetic", "trace"):
+    for kind in sys.argv[1:] or ("synthetic", "trace", "tracelog"):
         for training in ("nominal", "varied"):
             data = {k: collect(kind, TRAIN_SEEDS[s], training == "varied") for k, s in SPLIT.items()}
             scores = {}

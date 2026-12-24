@@ -37,7 +37,8 @@ class LearnedRisk:
             parts = [getattr(t, name) for t in trees]
             if shift:
                 parts = [np.where(p >= 0, p + r, -1) for p, r in zip(parts, self.roots)]
-            return np.concatenate(parts)
+            whole = np.concatenate(parts)
+            return whole.astype(np.int32) if whole.dtype.kind == "i" else whole
 
         self.left, self.right = join("children_left", True), join("children_right", True)
         self.feature, self.threshold = join("feature"), join("threshold")

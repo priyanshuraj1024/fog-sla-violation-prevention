@@ -133,3 +133,12 @@ def test_flat_forest_equals_scikit_learn():
     y = (x[:, 0] + x[:, 1] * x[:, 2] > 0).astype(int)
     forest = RandomForestClassifier(20, min_samples_leaf=5, random_state=0).fit(x, y)
     np.testing.assert_allclose(LearnedRisk(forest).raw(x), forest.predict_proba(x)[:, 1], atol=1e-12)
+
+
+def test_shared_evidence_reaches_a_node_without_recent_outcomes():
+    policy = P.SelfChecking(toy_model, CheckConfig(shared_evidence=True, shared_recent=True))
+    w = make_workload("synthetic", "C0", 1, 0.5, n=10)
+    policy.start(Simulation(w, policy))
+    for _ in range(20):
+        policy.outcome(0, 0.9, 0.1, 0.0)
+    assert policy.use_formula[:-1].all() and not policy.use_formula[-1]  # the cloud stands alone

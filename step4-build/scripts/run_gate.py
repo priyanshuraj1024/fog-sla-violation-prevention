@@ -1,9 +1,11 @@
 """Go or no-go test (docs/Gate_Rule_v1.md). Safe to stop and restart: finished runs are kept.
 
 Usage: python scripts/run_gate.py [workers]"""
+import os
 import sys
 from pathlib import Path
 
+os.environ.setdefault("OMP_NUM_THREADS", "1")  # one thread per worker process
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fogsim.config import CONDITIONS  # noqa: E402
 from fogsim.experiment import ROOT, run_batch  # noqa: E402

@@ -54,7 +54,7 @@ def make_policy(method, kind, training, seed):
         return P.SelfChecking(model, CheckConfig(
             window=window, margin=settings.get("m", CheckConfig.margin),
             probe_share=0.02 if "probe" in options else 0.0,
-            shared_evidence="shared" in options, full_feedback="full" in options), seed)
+            shared_evidence="shared" in options, shared_recent="recent" in options, full_feedback="full" in options), seed)
     raise ValueError(method)
 
 
@@ -111,7 +111,7 @@ def run_one(spec):
     kind, condition, cap, training, seed, method, load = spec
     cfg = SystemConfig(cloud_share_cap=None if cap == "none" else float(cap))
     workload = make_workload(kind, condition, seed, load, cfg,
-                             load_trace() if kind == "trace" else None)
+                             load_trace() if kind != "synthetic" else None)
     policy = make_policy(method, kind, training, seed)
     sim = Simulation(workload, policy, cfg, use_cap=policy.uses_cap).run()
     return dict(zip(KEY, spec)) | {"load": load} | measure(sim)

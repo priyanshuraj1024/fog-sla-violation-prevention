@@ -38,9 +38,15 @@ class Trace:
         known = np.array([len(g) >= MIN_CALLS for g in groups])
         self.mean = np.array([g.mean() if k else np.nan for g, k in zip(groups, known)])
         self.cv = np.array([g.std() / g.mean() if k else np.nan for g, k in zip(groups, known)])
+        # same two statistics from a log-normal fit, less affected by rare very long calls
+        logs = [np.log(np.maximum(g, 0.001)) for g in groups]
+        s2 = np.array([max(g.var(), 1e-4) if k else np.nan for g, k in zip(logs, known)])
+        self.log_mean = np.array([np.exp(g.mean() + v / 2) if k else np.nan
+                                  for g, v, k in zip(logs, s2, known)])
+        self.log_cv = np.sqrt(np.expm1(s2))
         # functions without enough history get the typical values
-        self.mean[~known] = np.median(self.mean[known])
-        self.cv[~known] = np.median(self.cv[known])
+        for a in (self.mean, self.cv, self.log_mean, self.log_cv):
+            a[~known] = np.median(a[known])
 
     def _slice(self, seed, n):
         if seed in self._week1_blocks:
