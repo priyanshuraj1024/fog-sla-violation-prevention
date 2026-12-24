@@ -126,7 +126,7 @@ def hypotheses(d, plan, stronger):
     out = pd.DataFrame(rows)
     out["p"] = out.groupby("family").p_wilcoxon.transform(holm)  # families of one stay as they are
     out["label"] = [label(r, r["p"]) for r in out.to_dict("records")]
-    out["supported"] = np.where(out.family.isin(["H1", "H2", "H3"]), (out.p < 0.05) & (out.lead > 0), None)
+    out["supported"] = np.where(out.family.isin(["H1", "H2", "H3"]), (out.p < 0.05) & (out.lead > 0) & (out.ci_low > 0), None)
     return out
 
 

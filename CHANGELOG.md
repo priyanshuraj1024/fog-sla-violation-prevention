@@ -12,7 +12,7 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step1-litreview/Research_Gaps_and_Novelty | v2 (novelty approved 2026-12-23) | 2026-12-23 | v1 |
 | step1-litreview/Reading_Notes | v2 (adds to v1) | 2026-12-23 | v1 (P1-P11) |
 | step2-test-methods/Test_Methodology_Survey | v2 | 2026-12-23 | v1 |
-| step2-test-methods/Test_Plan | v4 | 2026-12-24 | v1, v2, v3 |
+| step2-test-methods/Test_Plan | v4 with Addendum 1 | 2026-12-24 | v1, v2, v3 |
 | step2-test-methods/feasibility_check | v1 (planning only) | 2026-12-23 | - |
 | step3-proposal/Project_Proposal | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
 | step3-proposal/Faculty_Brief | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
@@ -37,6 +37,9 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 - Exploratory follow-up (1,980 runs) with a log-normal fit of the durations.
 - Risk threshold tuned after a greedy rule beat every risk method at 0.5. The go or no-go test repeated at 0.02 (1,800 runs): the self-checking scheduler shows no reliable benefit.
 - Step 4 build extended: all baselines, failures, bursts, jitter, node scaling, dashboard, experiment list and analysis for test plan v4, with 72 automatic checks. Trace days 8-14 are locked until the freeze.
+- Test plan v4, Addendum 1: a hypothesis now counts as supported only if the test is significant and the 95% interval lies above zero. The two uncalibrated formulas are nearly tied, so any claim must name the formula. Tuning results and details for the freeze recorded. Written before any scheduling run on trace days 8-14.
+- Thresholds tuned for test plan v4 (21,450 runs) and all experiments rehearsed on two practice seeds (1,268 runs).
+- Analysis: a hypothesis is supported only if its 95% interval also lies above zero (Test_Plan_v4_Addendum_1). Code and settings frozen, see step4-build/results/FREEZE.md.
 
 ## 2026-12-23
 - Added a conference shortlist.
