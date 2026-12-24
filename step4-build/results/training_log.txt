@@ -1,8 +1,8 @@
+synthetic two-stage [20]: hidden layers (32,) (select Brier (8,): 0.0681, (16,): 0.0613, (32,): 0.0570, (16, 16): 0.0591); UCTAS [18]: held-out coverage of the 95% latency bound 0.948
 synthetic nominal: leaf 100 (select Brier 5: 0.0546, 20: 0.0535, 50: 0.0534, 100: 0.0532); held-out miss rate 0.346; Brier learned 0.0535, formula 0.0584; AUC learned 0.980, formula 0.978
 synthetic varied: leaf 50 (select Brier 5: 0.0552, 20: 0.0542, 50: 0.0538, 100: 0.0539); held-out miss rate 0.379; Brier learned 0.0546, formula 0.0596; AUC learned 0.980, formula 0.978
 trace nominal: leaf 5 (select Brier 5: 0.0332, 20: 0.0332, 50: 0.0339, 100: 0.0345); held-out miss rate 0.346; Brier learned 0.0345, formula 0.0517; AUC learned 0.986, formula 0.984
 trace varied: leaf 20 (select Brier 5: 0.0335, 20: 0.0335, 50: 0.0340, 100: 0.0348); held-out miss rate 0.385; Brier learned 0.0355, formula 0.0546; AUC learned 0.987, formula 0.983
+tracelog two-stage [20]: hidden layers (32,) (select Brier (8,): 0.0518, (16,): 0.0381, (32,): 0.0364, (16, 16): 0.0384); UCTAS [18]: held-out coverage of the 95% latency bound 0.938
 tracelog nominal: leaf 5 (select Brier 5: 0.0338, 20: 0.0338, 50: 0.0342, 100: 0.0346); held-out miss rate 0.346; Brier learned 0.0331, formula 0.0392; AUC learned 0.986, formula 0.981
 tracelog varied: leaf 20 (select Brier 5: 0.0341, 20: 0.0339, 50: 0.0345, 100: 0.0349); held-out miss rate 0.385; Brier learned 0.0337, formula 0.0408; AUC learned 0.987, formula 0.981
-synthetic two-stage [20]: hidden layers (32,) (select Brier (8,): 0.0681, (16,): 0.0613, (32,): 0.0570, (16, 16): 0.0591); UCTAS [18]: held-out coverage of the 95% latency bound 0.948
-tracelog two-stage [20]: hidden layers (32,) (select Brier (8,): 0.0518, (16,): 0.0381, (32,): 0.0364, (16, 16): 0.0384); UCTAS [18]: held-out coverage of the 95% latency bound 0.938

@@ -1,4 +1,6 @@
 """The two estimates of the probability that a task misses its deadline on each target."""
+from copy import copy
+
 import numpy as np
 from numba import njit
 from scipy.special import expit, ndtr
@@ -31,7 +33,8 @@ class LearnedRisk:
     """Random Forest with isotonic calibration. The fitted trees are copied into flat
     arrays because the standard predict call takes several milliseconds for six rows."""
 
-    def __init__(self, forest, calibrator=None):
+    def __init__(self, forest, calibrator=None, columns=None):
+        self.columns = columns  # features used, None for all
         trees = [t.tree_ for t in forest.estimators_]
         self.roots = np.cumsum([0] + [t.node_count for t in trees[:-1]])
 
@@ -50,6 +53,8 @@ class LearnedRisk:
             self.x, self.y = calibrator.X_thresholds_, calibrator.y_thresholds_
 
     def raw(self, features):
+        if self.columns is not None:
+            features = features[:, self.columns]
         return _forest_mean(features, self.roots, self.left, self.right, self.feature,
                             self.threshold, self.value)
 
@@ -57,13 +62,28 @@ class LearnedRisk:
         p = self.raw(features)
         return p if self.x is None else np.interp(p, self.x, self.y)
 
+    def without_calibration(self):
+        """V2: the same trees with their raw vote share."""
+        other = copy(self)
+        other.x = other.y = None
+        return other
 
-def fit_learned_risk(x, y, x_cal, y_cal, trees=60, min_leaf=20, seed=0, jobs=-1):
+
+def fit_calibrator(p, y):
+    """Isotonic calibration as two arrays for np.interp."""
+    c = IsotonicRegression(out_of_bounds="clip", y_min=0.001, y_max=0.999).fit(p, y)
+    return c.X_thresholds_, c.y_thresholds_
+
+
+def fit_learned_risk(x, y, x_cal, y_cal, trees=60, min_leaf=20, seed=0, jobs=-1,
+                     columns=None):
+    if columns is not None:
+        x, x_cal = x[:, columns], x_cal[:, columns]
     forest = RandomForestClassifier(trees, min_samples_leaf=min_leaf, n_jobs=jobs,
                                     random_state=seed).fit(x, y)
     calibrator = IsotonicRegression(out_of_bounds="clip", y_min=0.001, y_max=0.999)
     calibrator.fit(forest.predict_proba(x_cal)[:, 1], y_cal)
-    return LearnedRisk(forest, calibrator)
+    return LearnedRisk(forest, calibrator, columns)
 
 
 class TwoStageModel:

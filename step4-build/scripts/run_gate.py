@@ -12,6 +12,7 @@ from fogsim.experiment import ROOT, RunSpec, run_batch  # noqa: E402
 from fogsim.trace import TUNING_SEEDS  # noqa: E402
 
 LOAD = 0.7
+THETA = 0.5  # the value in use when this test was run
 MAIN = ("learned", "check", "recal", "average", "formula", "check_shared", "check_probe",
         "check_full", "perfect")
 REFERENCE = ("leastloaded", "cloudonly")  # not affected by the cloud limit
@@ -26,9 +27,9 @@ def specs():
             for condition in CONDITIONS:
                 for seed in TUNING_SEEDS:
                     methods = MAIN + tuple(GRID) + (REFERENCE if cap == "0.2" else ())
-                    out += [RunSpec(kind, condition, cap, "nominal", seed, m, LOAD) for m in methods]
+                    out += [RunSpec(kind, condition, cap, "nominal", seed, m, LOAD, theta=THETA) for m in methods]
                     if condition == "C4":
-                        out += [RunSpec(kind, condition, cap, "varied", seed, m, LOAD)
+                        out += [RunSpec(kind, condition, cap, "varied", seed, m, LOAD, theta=THETA)
                                 for m in ("learned", "check", "recal", "average")]
     return out
 

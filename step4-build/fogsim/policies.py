@@ -57,7 +57,10 @@ class RandomDispatch(Policy):
         self.features = []
 
     def choose(self, sim, k):
-        self.features.append((k, sim.env.now, sim.observe(k)))
+        seen = sim.observe(k)
+        if sim.w.plain_estimate is not None:
+            seen = (np.hstack([seen[0], sim.observe_plain(k, seen[0])]), *seen[1:])
+        self.features.append((k, sim.env.now, seen))
         speeds = np.array(sim.cfg.fog_speeds)
         p = np.append(speeds / speeds.sum() * 5 / 6, 1 / 6)
         return self.rng.choice(len(p), p=p)
@@ -116,6 +119,28 @@ class FormulaRisk(RiskPolicy):
 class LearnedOnly(RiskPolicy):
     def risk(self, features, learned, formula):
         return learned
+
+
+class CalibratedFormula(RiskPolicy):
+    """V1: the formula followed by the calibration step of the forest."""
+
+    def __init__(self, calibrator):
+        super().__init__()
+        self.calibrator = calibrator
+
+    def risk(self, features, learned, formula):
+        return np.interp(formula, *self.calibrator)
+
+
+class LearnedBoth(LearnedOnly):
+    """V4: one forest that sees the features under both sets of duration statistics."""
+
+    def choose(self, sim, k):
+        forest = self.model
+        self.model = lambda x: forest(np.hstack([x, sim.observe_plain(k, x)]))
+        target = super().choose(sim, k)
+        self.model = forest
+        return target
 
 
 class AverageRisk(RiskPolicy):

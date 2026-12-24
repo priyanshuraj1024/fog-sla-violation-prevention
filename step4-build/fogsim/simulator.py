@@ -9,6 +9,7 @@ from .config import SystemConfig
 
 FEATURES = ("run_time", "cv", "slack", "margin", "slack_ratio", "backlog",
             "queue_length", "elapsed", "speed", "is_cloud", "transfer_time", "link_delay")
+PLAIN_FEATURES = ("plain_run_time", "plain_cv", "plain_margin", "plain_slack_ratio", "plain_backlog")
 
 
 class StepFunction:
@@ -45,6 +46,7 @@ class FogNode:
         self.true_speed, self.told_speed = StepFunction(true_speed), StepFunction(told_speed)
         self.queue = simpy.Store(env)
         self.waiting_estimate = self.waiting_variance = self.waiting_work = 0.0
+        self.waiting_plain = self.running_plain = 0.0  # work by the plain averages
         self.waiting = 0
         self.running = None       # (start, estimate, variance, true end)
         self.busy_time = 0.0
@@ -59,22 +61,25 @@ class FogNode:
     def is_idle(self):
         return self.running is None and self.waiting == 0
 
-    def put(self, task, estimate, variance, work):
+    def put(self, task, estimate, variance, work, plain=0.0):
         if self.is_down(self.env.now):
             return  # lost: it never finishes and counts as missed
         self.waiting += 1
         self.waiting_estimate += estimate
         self.waiting_variance += variance
         self.waiting_work += work
-        self.queue.put((task, estimate, variance, work))
+        self.waiting_plain += plain
+        self.queue.put((task, estimate, variance, work, plain))
 
     def serve(self, on_finish):
         while True:
-            task, estimate, variance, work = yield self.queue.get()
+            task, estimate, variance, work, plain = yield self.queue.get()
             self.waiting -= 1
             self.waiting_estimate -= estimate
             self.waiting_variance -= variance
             self.waiting_work -= work
+            self.waiting_plain -= plain
+            self.running_plain = plain
             start = self.env.now
             end = self.true_speed.time_to_do(start, work)
             self.running = (start, estimate, variance, end)
@@ -86,6 +91,7 @@ class FogNode:
                 self.queue.items.clear()
                 self.waiting = 0
                 self.waiting_estimate = self.waiting_variance = self.waiting_work = 0.0
+                self.waiting_plain = 0.0
                 yield self.env.timeout(repaired - down)
                 continue
             yield self.env.timeout(end - start)
@@ -105,6 +111,13 @@ class FogNode:
             variance += var
             count += 1
         return backlog / speed, variance / speed ** 2, count, elapsed, speed
+
+    def plain_backlog(self, now):
+        speed, work = self.told_speed.at(now), max(self.waiting_plain, 0.0)
+        if self.running:
+            done = (now - self.running[0]) * speed
+            work += max(self.running_plain - done, 0.1 * self.running_plain)
+        return work / speed
 
     def true_finish(self, now, work):
         """When a task put here now would really finish. Hidden from normal schedulers."""
@@ -160,7 +173,7 @@ class Simulation:
         self.target = np.full(n, -1)
         self.sent = np.full(n, np.nan)
         self.cap = cfg.cloud_share_cap if use_cap else None
-        self.tokens = cfg.cap_burst
+        self.tokens = cfg.cap_burst if self.cap != 0 else 0.0
         self.absolute_deadline = workload.arrival + workload.deadline
         self.pending = []
         self.wake = self.env.event()
@@ -187,6 +200,16 @@ class Simulation:
         mean.append(total); variance.append((cv * run) ** 2); room.append(left)
         return (np.array(rows, dtype=np.float32), np.array(mean), np.array(variance),
                 np.array(room))
+
+    def observe_plain(self, k, features):
+        """The same features with the plain averages, for the forest that sees both."""
+        w, now = self.w, self.env.now
+        run = w.plain_estimate[k] / features[:, 8]
+        backlog = np.array([node.plain_backlog(now) for node in self.nodes] + [features[-1, 5]])
+        total = backlog + run + features[:, 10]
+        left = features[:, 2] - features[:, 11]
+        return np.column_stack([run, np.full(len(run), w.plain_cv[k]), left - total,
+                                left / total, backlog]).astype(np.float32)
 
     def true_finish(self, k):
         now, w = self.env.now, self.w
@@ -248,7 +271,8 @@ class Simulation:
             self.link.put(k, w.size[k], w.work[k], self.env.now, w.delay_factor[k])
         else:
             e = w.estimate[k]
-            self.nodes[target].put(k, e, (w.cv[k] * e) ** 2, w.work[k])
+            plain = 0.0 if w.plain_estimate is None else w.plain_estimate[k]
+            self.nodes[target].put(k, e, (w.cv[k] * e) ** 2, w.work[k], plain)
 
     def _finished(self, k, when):
         self.finish[k] = when

@@ -12,12 +12,13 @@ from fogsim.experiment import ROOT, RunSpec, run_batch  # noqa: E402
 from fogsim.trace import TUNING_SEEDS  # noqa: E402
 
 LOAD = 0.7
+THETA = 0.5  # the value in use when this test was run
 STRONGER = ("learned", "check", "recal", "recal_w200", "average", "formula", "check_probe",
             "check_full", "check_shared_recent")
 
 
 def specs():
-    return [RunSpec(kind, condition, cap, "nominal", seed, method, LOAD)
+    return [RunSpec(kind, condition, cap, "nominal", seed, method, LOAD, theta=THETA)
             for kind, methods in (("tracelog", STRONGER), ("trace", STRONGER[-1:]),
                                   ("synthetic", STRONGER[-1:]))
             for cap in ("0.2", "none") for condition in CONDITIONS

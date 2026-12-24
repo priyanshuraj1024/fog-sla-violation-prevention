@@ -33,7 +33,7 @@ class RunSpec:
     fog_nodes: int = 5
     cloud_delay: float = 0.06
     jitter: float = 0.0
-    theta: float = 0.5
+    theta: float = SystemConfig.theta
 
     @property
     def key(self):
@@ -41,8 +41,10 @@ class RunSpec:
 
     @classmethod
     def key_of_row(cls, row):
-        """Key of a saved row; files from the go or no-go test lack the later settings."""
-        return tuple(row.get(f.name, str(f.default)) for f in fields(cls))
+        """Key of a saved row. Files of the go or no-go test lack the later settings; they
+        were run with a threshold of 0.5."""
+        old = {f.name: str(f.default) for f in fields(cls)} | {"theta": "0.5"}
+        return tuple(row.get(f.name, old[f.name]) for f in fields(cls))
 
 
 _models, _trace = {}, None
@@ -80,9 +82,18 @@ def make_policy(method, kind, training, seed):
         return B.TwoStage(load_model(kind, "twostage"), seed)
     if name == "uctas":
         return B.UCTAS(load_model(kind, "uctas"))
+    if name == "formulacal":
+        return P.CalibratedFormula(load_model(kind, "formulacal"))
+    if name in ("learnednofinish", "learnedboth"):
+        model = load_model(kind, name)
+        return P.LearnedBoth(model) if name == "learnedboth" else P.LearnedOnly(model)
+    if name == "learned" and options:  # E14, e.g. learned_n300: five training samples in turn
+        return P.LearnedOnly(load_model(kind, f"{options[0]}_{seed % 5}"))
     model = load_model(kind, training)
     if name == "learned":
         return P.LearnedOnly(model)
+    if name == "learnedraw":
+        return P.LearnedOnly(model.without_calibration())
     if name == "average":
         return P.AverageRisk(model)
     window = int(settings.get("w", CheckConfig.window))

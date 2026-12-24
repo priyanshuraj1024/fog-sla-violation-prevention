@@ -31,6 +31,9 @@ class Workload:
     cloud_delay: list = field(default_factory=list)
     delay_factor: np.ndarray | None = None        # per-task jitter of the cloud delay
     outages: list = field(default_factory=list)   # (node, start, end)
+    # plain average and variation, kept beside the fitted values for the forest that uses both
+    plain_estimate: np.ndarray | None = None
+    plain_cv: np.ndarray | None = None
 
     def __len__(self):
         return len(self.arrival)
@@ -95,6 +98,7 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
         raise ValueError(f"{condition} is defined for synthetic load only")
     elif kind in ("trace", "tracelog"):
         fid, starts, work = trace.block(seed, n)
+        plain = None
         if condition == "C1":
             fid2, starts2, work2 = trace.other_mix_block(seed, n)
             gaps = np.concatenate([
@@ -107,6 +111,7 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
         estimate, cv = trace.mean[fid], trace.cv[fid]
         deadline = estimate * rng.uniform(1.5, 5.0, n) + 0.1
         if kind == "tracelog":
+            plain = [estimate, cv]
             estimate, cv = trace.log_mean[fid], trace.log_cv[fid]
     else:
         raise ValueError(kind)
@@ -118,6 +123,8 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
     late = np.arange(n) >= half
     if condition == "C5":
         estimate = np.where(late, 0.2 * estimate, estimate)
+        if kind == "tracelog":
+            plain[0] = np.where(late, 0.2 * plain[0], plain[0])
         work = np.where(late, 0.2 * work, work)
         deadline = np.where(late, 0.2 * deadline, deadline)
     elif condition == "C6":
@@ -149,4 +156,5 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
     factor = (lognormal_unit_mean(np.random.default_rng([seed, 19]), jitter, n) if jitter
               else np.ones(n))
     return Workload(arrival, estimate, cv, work, deadline, size, t1, t2, true_speed,
-                    told_speed, delay, factor, [(i, t1, t2) for i in down])
+                    told_speed, delay, factor, [(i, t1, t2) for i in down],
+                    *(plain if kind == "tracelog" else ()))

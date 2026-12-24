@@ -3,10 +3,14 @@
 Days 1-7 are cut into consecutive blocks. Ten evenly spaced blocks are kept for tuning
 seeds; the others train the predictor and give the known mean and variation of each
 function. Days 8-14 are read only for test seeds."""
+from pathlib import Path
+
 import numpy as np
 
 TUNING_SEEDS = range(500, 510)
-TEST_SEEDS = range(1000, 1030)
+TEST_SEEDS = range(1000, 1030)   # evenly spaced blocks, used by every experiment
+EXTRA_SEEDS = range(1030, 1078)  # the other test blocks, added for the three hypotheses
+FREEZE_FILE = Path(__file__).resolve().parents[1] / "results" / "FREEZE.md"
 TRAIN_SEEDS = range(900, 960)
 MIN_CALLS = 20
 
@@ -28,6 +32,8 @@ class Trace:
         n_test = len(self._test[0]) // block_size
         self._test_blocks = dict(zip(
             TEST_SEEDS, np.linspace(0, n_test - 1, len(TEST_SEEDS)).round().astype(int)))
+        rest = np.setdiff1d(np.arange(n_test), list(self._test_blocks.values()))
+        self._test_blocks |= dict(zip(EXTRA_SEEDS, rest))
         self._fit_statistics(fit)
 
     def _fit_statistics(self, blocks):
@@ -51,6 +57,8 @@ class Trace:
     def _slice(self, seed, n):
         if seed in self._week1_blocks:
             return self._train, self._week1_blocks[seed] * self.block_size
+        if not FREEZE_FILE.exists():
+            raise RuntimeError("days 8-14 stay closed until the code is frozen (results/FREEZE.md)")
         return self._test, self._test_blocks[seed] * self.block_size
 
     def block(self, seed, n):

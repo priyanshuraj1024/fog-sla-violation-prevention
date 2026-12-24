@@ -115,7 +115,7 @@ def test_more_nodes_keep_the_load_per_node(nodes):
 
 
 def test_saved_rows_of_the_gate_match_new_specs():
-    spec = RunSpec("trace", "C0", "0.2", "nominal", 500, "learned", 0.7)
+    spec = RunSpec("trace", "C0", "0.2", "nominal", 500, "learned", 0.7, theta=0.5)
     row = dict(workload="trace", condition="C0", cap="0.2", training="nominal", seed="500",
                method="learned", load="0.7")
     assert RunSpec.key_of_row(row) == spec.key
