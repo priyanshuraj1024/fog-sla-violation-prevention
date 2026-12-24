@@ -1,0 +1,13 @@
+<section id="schedulers">
+<h2>Fog and cloud schedulers without risk prediction</h2>
+<table style="font-size:26px">
+<tr><th style="width:24%">Study</th><th style="width:27%">Method</th><th style="width:25%">Reported result</th><th style="width:24%">Limitation for us</th></tr>
+<tr><td>Azizi et al., 2022 [5]</td><td>Deadline order, then a low-energy node chosen semi-greedily</td><td>Up to 1.35 times more tasks meet deadlines</td><td>Assumes execution time is known exactly</td></tr>
+<tr><td>Hashemifar and Rajabzadeh, 2023 [1]</td><td>Particle swarm with chemical reaction optimisation</td><td>29% lower delay than FogPlan</td><td>Places services, not single tasks</td></tr>
+<tr><td>Abohamama et al., 2022 [11]</td><td>Genetic algorithm orders tasks, earliest finish picks the machine</td><td>45.3% of tasks miss deadlines at 400 tasks on the smallest setup</td><td>Assumes execution time is known exactly</td></tr>
+<tr><td>Pakmehr et al., 2026 [9]</td><td>ARIMA load forecast, then learning automata or NSGA-III</td><td>12% to 54% less energy</td><td>Forecasts node load, not the risk of each task</td></tr>
+<tr><td>Yakubu et al., 2020 [2]</td><td>Deadline order with a capacity check, cloud only</td><td>Tested with 100 tasks on 5 machines</td><td>Rule-based, with no network delay</td></tr>
+<tr><td>Sirjani et al., 2025, preprint [16]</td><td>Splits tasks by deadline, then uses golden eagle search or a learning rule</td><td>14% to 19% less deadline violation time than two rivals</td><td>Assumes network delay is negligible</td></tr>
+</table>
+<aside>These papers schedule tasks well but do not predict the risk of each task. Azizi is the closest fog heuristic, so we will use a version of it as a baseline. The common weakness is the assumption that execution time is known in advance. Pakmehr does forecast something, but it forecasts how busy a node will be, not whether this particular task will be late. Each paper uses its own simulator and settings, so the percentages should not be compared with each other.</aside>
+</section>

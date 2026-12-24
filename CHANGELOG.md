@@ -14,10 +14,10 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step2-test-methods/Test_Methodology_Survey | v2 | 2026-12-23 | v1 |
 | step2-test-methods/Test_Plan | v4 | 2026-12-24 | v1, v2, v3 |
 | step2-test-methods/feasibility_check | v1 (planning only) | 2026-12-23 | - |
-| step3-proposal/Project_Proposal | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
-| step3-proposal/Faculty_Brief | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
-| Review 1 slides (online) | v5 | 2026-12-24 | v1, v2, v3, v4 |
-| Review 1 questions and answers (online) | v5 | 2026-12-24 | v1, v2, v3, v4 |
+| step3-proposal/Project_Proposal | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
+| step3-proposal/Faculty_Brief | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
+| Review 1 slides (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
+| Review 1 questions and answers (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
 
 ## 2026-12-24
 - Proposal v4 and faculty brief v4 now match test plan v2: hypotheses, limits on cloud use, baseline details, the go or no-go test and reference [25].
@@ -30,6 +30,7 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 - Test plan v3: hypotheses for the new main question fixed before trace days 8-14 are opened; 78 seeds for the hypotheses and 30 elsewhere; labels for ties; variants that explain the lead of learning; E14 added.
 - Proposal v6, faculty brief v6, Review 1 slides v5 and question sheet v5 match test plan v3: 78 runs for the hypotheses and 30 elsewhere, the new E8, E9 and E14, and labels for ties.
 - Test plan v4: tuning showed that the risk threshold of 0.5 was poor and that the lead of learning depends on it. Each method now gets its own tuned threshold, the hypotheses are restated, the calibrated formula is a main method, and a second dispatch rule is added. Written before any scheduling run on trace days 8-14.
+- Proposal v7, faculty brief v7, Review 1 slides v6 and question sheet v6 match test plan v4. They correct one statement in v5 and v6: the claim that a better-fitted formula removes most of the lead of learning holds only at a risk threshold of 0.5. They also say that greedy scheduling and [18] beat our rule on the trace in tuning.
 
 ## 2026-12-23
 - Added a conference shortlist.

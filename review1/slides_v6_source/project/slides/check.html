@@ -1,0 +1,25 @@
+<section id="check">
+<h2>What early tuning showed</h2>
+<div style="display:flex;gap:80px">
+<div style="width:800px">
+<h3>The lead of learning depends on the risk limit</h3>
+<p style="margin-top:12px">Missed deadlines avoided by the learned risk, compared with the plain formula, in percentage points (higher is better for learning)</p>
+<div style="position:relative;width:800px;height:270px;margin-top:32px">
+<p style="position:absolute;left:0;top:0px;width:800px;margin:0;line-height:40px;color:#17263A">Both use the same risk limit, 0.5</p>
+<div style="position:absolute;left:0;top:48px;width:560px;height:64px;background:#0F6464"></div>
+<p style="position:absolute;left:584px;top:60px;width:200px;margin:0;line-height:40px;color:#17263A"><b>4.0 points</b></p>
+<p style="position:absolute;left:0;top:152px;width:800px;margin:0;line-height:40px;color:#17263A">Each uses its own best limit</p>
+<div style="position:absolute;left:0;top:200px;width:168px;height:64px;background:#B34A12"></div>
+<p style="position:absolute;left:192px;top:212px;width:600px;margin:0;line-height:40px;color:#17263A"><b>1.2 points</b>, 95% interval -2.2 to 4.2</p>
+</div>
+<p style="margin-top:20px">The second interval includes zero, so this lead is not certain.</p>
+</div>
+<div style="width:784px">
+<h3>Two results that limit our claim</h3>
+<div class="box" style="margin-top:24px;padding:24px 32px"><h3>A simple rule did better on the real trace</h3><p>Earliest finish missed 19.1% of deadlines. Our rule with the learned risk missed 19.8% at best. On synthetic load, our rule did better.</p></div>
+<div class="box" style="margin-top:20px;padding:24px 32px"><h3>The run-time check gave no reliable benefit</h3><p>It was meant to switch a node to the formula when the learned risk became less reliable there. We now report it as a secondary result.</p></div>
+</div>
+</div>
+<p class="foot">Tuning figures: 10 runs per setting, 70% load, at most 20% of tasks sent to the cloud. Left: Azure trace [25]. Not final results.</p>
+<aside>These are tuning runs, used to choose our settings. On the left, we compare the learned risk with the plain formula. When both use a risk limit of 0.5, learning avoids 4 more misses in every 100 tasks. When each side gets its own best limit, the lead falls to 1.2, and the interval includes zero. So an unfair setting can make learning look better than it is. On the right are two results we must be open about. A simple rule, earliest finish, did slightly better than our rule on the real trace. On synthetic load it was the other way round. Our claim is therefore about what learning adds, not about the best scheduler. Our first idea, the run-time check, gave no reliable benefit. All of this comes from ten tuning runs at one load, so please treat it as early.</aside>
+</section>
