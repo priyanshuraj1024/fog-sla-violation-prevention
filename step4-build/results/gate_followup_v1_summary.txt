@@ -1,0 +1,150 @@
+
+tracelog, cloud limit 0.2: points fewer misses than the learned risk (positive is better)
+method     learned miss %  check  recal  average  formula  check_shared  check_probe  check_full  check_shared_recent  perfect    check 95% CI
+condition                                                                                                                                     
+C0                  25.53  -0.27   1.96    -0.89    -1.50           NaN         0.09       -0.10                -0.30      NaN  [-0.56, -0.03]
+C1                  15.22   0.16  -0.03    -0.54    -1.03           NaN        -0.17        0.03                -0.20      NaN   [-0.17, 0.58]
+C2                  33.38   0.15   0.97    -0.75    -0.32           NaN        -0.13        0.84                 0.58      NaN   [-1.00, 1.35]
+C3                  34.71   0.41   1.57    -0.27    -0.67           NaN        -0.02        0.05                -0.75      NaN   [-0.10, 1.05]
+C4                  27.67  -0.35   2.04    -1.06    -0.74           NaN        -0.10        0.37                -0.36      NaN   [-1.37, 0.54]
+C5                   7.10  -0.05   1.64     0.16     0.45           NaN        -1.27       -0.54                -0.04      NaN   [-0.23, 0.14]
+C6                  35.06   0.02   0.84    -0.40    -1.20           NaN         0.14       -0.34                -0.51      NaN   [-0.48, 0.49]
+C7                  77.37   0.13   0.75     0.08     0.04           NaN         0.09       -0.13                 0.05      NaN   [-0.14, 0.40]
+C8                  30.58   0.33   0.88     0.51    -0.96           NaN        -0.25        0.68                 0.18      NaN   [-0.42, 1.16]
+
+tracelog, cloud limit none: points fewer misses than the learned risk (positive is better)
+method     learned miss %  check  recal  average  formula  check_shared  check_probe  check_full  check_shared_recent  perfect    check 95% CI
+condition                                                                                                                                     
+C0                   7.24   0.46   0.21    -0.44    -0.46           NaN         0.19       -0.10                 0.10      NaN    [0.09, 1.00]
+C1                   4.56  -0.07  -0.45    -1.00    -1.67           NaN        -0.06       -0.39                -0.13      NaN   [-0.20, 0.08]
+C2                  11.72   0.48   1.62     0.95     0.46           NaN         1.98        0.56                 0.49      NaN   [-0.38, 1.40]
+C3                  10.49   0.78   0.00    -0.44    -0.48           NaN         0.96       -0.52                 0.76      NaN   [-0.20, 1.79]
+C4                  10.70  -0.72  -0.06    -0.98    -0.92           NaN        -0.87       -0.87                -0.68      NaN   [-2.42, 0.56]
+C5                   2.70  -0.06  -0.40     0.06     0.12           NaN        -0.08       -0.03                -0.05      NaN   [-0.29, 0.15]
+C6                  20.24   1.22   0.60     0.05     0.78           NaN         1.27        0.97                 1.02      NaN    [0.29, 2.48]
+C7                  46.04   3.79  17.28     0.92     3.27           NaN         3.91        4.69                 4.56      NaN  [-1.46, 11.79]
+C8                  12.04   0.03  -0.01    -0.57    -1.14           NaN         0.18       -0.14                 0.06      NaN   [-0.61, 0.60]
+
+trace, cloud limit 0.2: points fewer misses than the learned risk (positive is better)
+method     learned miss %  check  recal  average  formula  check_shared  check_probe  check_full  check_shared_recent  perfect    check 95% CI
+condition                                                                                                                                     
+C0                  25.53  -0.04   2.41    -0.19    -3.28         -0.04        -0.83       -0.06                -0.11     7.90   [-0.22, 0.14]
+C1                  16.05   0.21   4.07     0.13    -2.45          0.20         0.27       -0.01                -0.03     6.04   [-0.14, 0.63]
+C2                  34.12  -0.18   2.84    -0.31    -2.64         -0.18         0.76        0.04                 0.06    13.64   [-0.70, 0.45]
+C3                  36.10  -0.21   2.24    -0.32    -3.67         -0.21         0.08       -1.14                 0.66    14.86   [-0.84, 0.23]
+C4                  27.77   0.26   2.52    -0.72    -2.51          0.26        -0.56       -0.00                 0.24     7.80   [-0.39, 0.96]
+C5                   7.96  -0.00   2.34     0.84    -0.18         -0.00        -0.04       -0.43                 0.17     1.72   [-0.05, 0.07]
+C6                  36.73   0.31   1.45    -1.74    -4.49          0.31         0.07       -0.73                -0.02    12.76   [-0.10, 0.84]
+C7                  77.33  -0.35   0.55    -0.11    -0.52         -0.35        -0.30       -0.09                -0.27     4.77  [-0.87, -0.02]
+C8                  29.16  -0.69   1.19    -2.27    -2.55         -0.69        -0.81       -1.48                -0.26    12.83   [-1.76, 0.13]
+
+trace, cloud limit none: points fewer misses than the learned risk (positive is better)
+method     learned miss %  check  recal  average  formula  check_shared  check_probe  check_full  check_shared_recent  perfect    check 95% CI
+condition                                                                                                                                     
+C0                   7.36   0.02   0.04    -1.23    -4.93          0.02        -0.18       -0.28                -0.13     6.69   [-0.08, 0.12]
+C1                   5.02  -0.09   0.03    -1.08    -3.97         -0.09         0.04       -0.42                -0.24     4.25   [-0.21, 0.04]
+C2                  10.47  -0.79   1.00    -2.22    -6.61         -0.79        -0.20       -0.74                -0.76     9.72  [-1.31, -0.30]
+C3                  10.48  -0.83  -0.11    -2.20    -6.79         -0.83        -0.77       -1.25                -0.66     9.68  [-1.49, -0.24]
+C4                  10.80  -1.12  -0.29    -1.22    -5.20         -1.12        -1.25       -1.89                -1.25     6.66   [-3.13, 0.02]
+C5                   2.60   0.02  -0.37    -0.25    -0.79          0.02        -0.04       -0.26                 0.04     1.46   [-0.11, 0.20]
+C6                  21.18   0.02   1.29    -2.10    -6.64          0.02         0.12       -0.07                 0.04    12.36   [-0.45, 0.53]
+C7                  46.58   3.35  15.32     0.62     3.88          3.35         3.74        4.71                 3.55    40.38   [-0.75, 8.65]
+C8                  11.69  -0.71  -0.02    -1.30    -4.08         -0.71        -0.60       -1.53                -0.84     9.86  [-1.41, -0.14]
+
+synthetic, cloud limit 0.2: points fewer misses than the learned risk (positive is better)
+method     learned miss %  check  recal  average  formula  check_shared  check_probe  check_full  check_shared_recent  perfect    check 95% CI
+condition                                                                                                                                     
+C0                   5.90   0.00  -0.18    -0.37    -1.46          0.00         0.10       -0.13                 0.00     4.51    [0.00, 0.00]
+C1                  14.35   0.00  -0.62    -0.11    -1.24          0.00        -0.09       -0.03                 0.01    12.27    [0.00, 0.00]
+C2                  10.34   0.00   1.54    -0.64    -2.12          0.00         0.24       -0.26                 0.00     8.71    [0.00, 0.00]
+C3                   8.96   0.00  -0.20    -0.63    -2.38          0.00        -0.01       -0.43                 0.00     7.15    [0.00, 0.01]
+C4                   8.64  -0.02  -0.54    -0.27    -1.18         -0.02         0.16       -0.13                 0.04     3.76   [-0.10, 0.05]
+C5                   3.86   0.00  -0.73    -0.03    -0.16          0.00        -0.11       -0.04                 0.00     0.42    [0.00, 0.00]
+C6                  23.70  -0.26  -0.74    -0.52    -1.61         -0.26        -0.35       -0.57                -0.27     5.90  [-0.45, -0.10]
+C7                  81.94   0.00   0.42     0.02    -0.03          0.00         0.06       -0.02                 0.00     2.10    [0.00, 0.00]
+C8                  12.00   0.00  -0.57    -0.32    -0.91          0.00         0.10        0.08                 0.00     8.52    [0.00, 0.00]
+
+synthetic, cloud limit none: points fewer misses than the learned risk (positive is better)
+method     learned miss %  check  recal  average  formula  check_shared  check_probe  check_full  check_shared_recent  perfect    check 95% CI
+condition                                                                                                                                     
+C0                   5.90   0.00  -0.18    -0.37    -1.46          0.00         0.10       -0.13                 0.00     4.51    [0.00, 0.00]
+C1                   9.86   0.00  -0.03    -0.65    -2.26          0.00        -0.04       -0.01                 0.00     8.24    [0.00, 0.00]
+C2                  10.08   0.00   1.50    -0.78    -2.30          0.00         0.07       -0.38                 0.00     8.46    [0.00, 0.00]
+C3                   8.51   0.00  -0.29    -0.73    -2.54          0.00        -0.01       -0.36                 0.00     6.71    [0.00, 0.00]
+C4                   8.64  -0.02  -0.66    -0.27    -1.18         -0.02         0.16       -0.13                 0.04     3.76   [-0.10, 0.05]
+C5                   3.86   0.00  -0.79    -0.03    -0.16          0.00        -0.11       -0.04                 0.00     0.42    [0.00, 0.00]
+C6                  23.27  -0.46  -0.48    -0.44    -1.74         -0.46        -0.56       -0.66                -0.46     6.56  [-0.67, -0.26]
+C7                  51.86   0.00  21.69    -1.77    -3.30          0.00        -0.20        0.06                 0.00    39.06    [0.00, 0.00]
+C8                  11.50   0.00  -0.48    -0.46    -1.16          0.00         0.10       -0.05                 0.00     8.03    [0.00, 0.00]
+
+Verdicts, misses after the change
+ workload  cap              method    helps_in  c0_gain  harmless  beats_A7_and_A8  passes
+ tracelog  0.2               check        none    -0.27      True            False   False
+ tracelog  0.2          check_full       C2 C8    -0.10      True            False   False
+ tracelog  0.2         check_probe        none     0.09      True            False   False
+ tracelog  0.2 check_shared_recent          C2    -0.30      True            False   False
+ tracelog none               check    C3 C6 C7     0.46      True            False   False
+ tracelog none          check_full    C2 C6 C7    -0.10      True            False   False
+ tracelog none         check_probe C2 C3 C6 C7     0.19      True            False   False
+ tracelog none check_shared_recent    C3 C6 C7     0.10      True            False   False
+    trace  0.2               check        none    -0.04      True            False   False
+    trace  0.2          check_full        none    -0.06      True            False   False
+    trace  0.2         check_probe          C2    -0.83     False            False   False
+    trace  0.2        check_shared        none    -0.04      True            False   False
+    trace  0.2 check_shared_recent          C3    -0.11      True            False   False
+    trace  0.2    check_w100_m0.01        none    -0.09      True            False   False
+    trace  0.2    check_w100_m0.02        none     0.14      True            False   False
+    trace  0.2    check_w100_m0.05        none    -0.09      True            False   False
+    trace  0.2    check_w200_m0.01        none     0.08      True            False   False
+    trace  0.2    check_w200_m0.02        none     0.06      True            False   False
+    trace  0.2    check_w200_m0.05        none     0.00      True            False   False
+    trace  0.2     check_w50_m0.01        none     0.09      True            False   False
+    trace  0.2     check_w50_m0.05          C2     0.06      True            False   False
+    trace none               check          C7     0.02      True            False   False
+    trace none          check_full          C7    -0.28      True            False   False
+    trace none         check_probe          C7    -0.18      True            False   False
+    trace none        check_shared          C7     0.02      True            False   False
+    trace none check_shared_recent          C7    -0.13      True            False   False
+    trace none    check_w100_m0.01          C7    -0.18      True            False   False
+    trace none    check_w100_m0.02          C7     0.02      True            False   False
+    trace none    check_w100_m0.05          C7     0.04      True            False   False
+    trace none    check_w200_m0.01          C7    -0.11      True            False   False
+    trace none    check_w200_m0.02          C7     0.07      True            False   False
+    trace none    check_w200_m0.05          C7     0.01      True            False   False
+    trace none     check_w50_m0.01          C7    -0.53     False            False   False
+    trace none     check_w50_m0.05          C7    -0.03      True            False   False
+synthetic  0.2               check        none     0.00      True            False   False
+synthetic  0.2          check_full        none    -0.13      True            False   False
+synthetic  0.2         check_probe        none     0.10      True            False   False
+synthetic  0.2        check_shared        none     0.00      True            False   False
+synthetic  0.2 check_shared_recent        none     0.00      True            False   False
+synthetic  0.2    check_w100_m0.01        none     0.00      True            False   False
+synthetic  0.2    check_w100_m0.02        none     0.00      True            False   False
+synthetic  0.2    check_w100_m0.05        none     0.00      True            False   False
+synthetic  0.2    check_w200_m0.01        none     0.00      True            False   False
+synthetic  0.2    check_w200_m0.02        none     0.00      True            False   False
+synthetic  0.2    check_w200_m0.05        none     0.00      True            False   False
+synthetic  0.2     check_w50_m0.01        none    -0.03      True            False   False
+synthetic  0.2     check_w50_m0.05        none     0.00      True            False   False
+synthetic none               check        none     0.00      True            False   False
+synthetic none          check_full        none    -0.13      True            False   False
+synthetic none         check_probe        none     0.10      True            False   False
+synthetic none        check_shared        none     0.00      True            False   False
+synthetic none check_shared_recent        none     0.00      True            False   False
+synthetic none    check_w100_m0.01        none     0.00      True            False   False
+synthetic none    check_w100_m0.02        none     0.00      True            False   False
+synthetic none    check_w100_m0.05        none     0.00      True            False   False
+synthetic none    check_w200_m0.01        none     0.00      True            False   False
+synthetic none    check_w200_m0.02        none     0.00      True            False   False
+synthetic none    check_w200_m0.05        none     0.00      True            False   False
+synthetic none     check_w50_m0.01        none    -0.03      True            False   False
+synthetic none     check_w50_m0.05        none     0.00      True            False   False
+
+Verdicts of the main version, whole run
+ workload  cap method helps_in  c0_gain  harmless  beats_A7_and_A8  passes
+ tracelog  0.2  check     none    -0.18      True            False   False
+ tracelog none  check    C6 C7     0.20      True            False   False
+    trace  0.2  check     none     0.08      True            False   False
+    trace none  check       C7    -0.12      True            False   False
+synthetic  0.2  check     none     0.00      True            False   False
+synthetic none  check     none     0.00      True            False   False

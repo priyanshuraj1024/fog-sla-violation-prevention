@@ -1,13 +1,14 @@
-"""Apply docs/Gate_Rule_v1.md to results/gate_v1.csv and write the summary tables.
+"""Apply docs/Gate_Rule_v1.md and write the summary tables.
 
-Usage: python scripts/analyse_gate.py"""
+Usage: python scripts/analyse_gate.py            (main test, gate_v1)
+       python scripts/analyse_gate.py followup   (gate_followup_v1)"""
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
-PANELS = [("trace", "0.2"), ("trace", "none"), ("synthetic", "0.2"), ("synthetic", "none")]
 CHANGES = [f"C{i}" for i in range(1, 9)]
 
 
@@ -34,9 +35,17 @@ def judge(gain, method, rivals=("recal", "average")):
                 passes=len(helped) >= 2 and harmless and best)
 
 
-def main():
-    d = pd.read_csv(RESULTS / "gate_v1.csv", dtype={"cap": str}, keep_default_na=False,
-                    na_values=[""]).drop_duplicates(["workload", "condition", "cap", "training", "seed", "method"])
+def read(name):
+    return pd.read_csv(RESULTS / f"{name}.csv", dtype={"cap": str}, keep_default_na=False,
+                       na_values=[""])
+
+
+def main(name):
+    d = read("gate_v1")
+    panels = [("trace", "0.2"), ("trace", "none"), ("synthetic", "0.2"), ("synthetic", "none")]
+    if name != "gate_v1":  # same streams, so the main test supplies the missing methods
+        d = pd.concat([read(name), d[d.training == "nominal"]])
+        panels = [("tracelog", "0.2"), ("tracelog", "none"), *panels]
     rng = np.random.default_rng(0)
     rows = []
     for measure in ("miss_after", "miss_all"):
@@ -51,34 +60,35 @@ def main():
                                      ci_low=low, ci_high=high, sd=x.std(ddof=1),
                                      seeds_better=int((x > 0).sum()), seeds_worse=int((x < 0).sum())))
     gains = pd.DataFrame(rows)
-    gains.round(3).to_csv(RESULTS / "gate_v1_gains.csv", index=False)
+    gains.round(3).to_csv(RESULTS / f"{name}_gains.csv", index=False)
     level = d.groupby(["workload", "cap", "training", "condition", "method"])[
         ["miss_after", "miss_all"]].mean().mul(100).round(2)
-    level.reset_index().to_csv(RESULTS / "gate_v1_miss_rates.csv", index=False)
+    level.reset_index().to_csv(RESULTS / f"{name}_miss_rates.csv", index=False)
 
     verdicts = []
     for measure in ("miss_after", "miss_all"):
-        for kind, cap in PANELS:
+        for kind, cap in panels:
             q = gains.query("measure == @measure and workload == @kind and cap == @cap and training == 'nominal'")
             table = q.pivot(index="condition", columns="method", values="gain")
             for method in [m for m in table if m.startswith("check")]:
                 verdicts.append(dict(measure=measure, workload=kind, cap=cap, method=method) | judge(table, method))
     verdicts = pd.DataFrame(verdicts)
-    verdicts.to_csv(RESULTS / "gate_v1_verdicts.csv", index=False)
+    verdicts.to_csv(RESULTS / f"{name}_verdicts.csv", index=False)
 
     pd.set_option("display.width", 220, "display.max_columns", 30, "display.max_rows", 200)
-    show = ["check", "recal", "average", "formula", "check_shared", "check_probe", "check_full", "perfect"]
-    for kind, cap in PANELS:
+    show = ["check", "recal", "average", "formula", "check_shared", "check_probe", "check_full", "check_shared_recent", "perfect"]
+    for kind, cap in panels:
         q = gains.query("measure == 'miss_after' and workload == @kind and cap == @cap and training == 'nominal'")
         print(f"\n{kind}, cloud limit {cap}: points fewer misses than the learned risk (positive is better)")
-        t = q.pivot(index="condition", columns="method", values="gain")[show].round(2)
+        t = q.pivot(index="condition", columns="method", values="gain").reindex(columns=show).round(2)
         t.insert(0, "learned miss %", level.loc[(kind, cap, "nominal")].miss_after.unstack().learned)
         c = q[q.method == "check"].set_index("condition")
         t["check 95% CI"] = [f"[{a:.2f}, {b:.2f}]" for a, b in zip(c.ci_low, c.ci_high)]
         print(t.to_string())
-    print("\nC4 with training on varied delays")
-    print(gains.query("training == 'varied' and measure == 'miss_after'")[
-        ["workload", "cap", "method", "gain", "ci_low", "ci_high"]].round(2).to_string(index=False))
+    if name == "gate_v1":
+        print("\nC4 with training on varied delays")
+        print(gains.query("training == 'varied' and measure == 'miss_after'")[
+            ["workload", "cap", "method", "gain", "ci_low", "ci_high"]].round(2).to_string(index=False))
     print("\nVerdicts, misses after the change")
     print(verdicts.query("measure == 'miss_after'").drop(columns="measure").to_string(index=False))
     print("\nVerdicts of the main version, whole run")
@@ -86,4 +96,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main("gate_followup_v1" if "followup" in sys.argv else "gate_v1")

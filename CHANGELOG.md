@@ -18,9 +18,13 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step3-proposal/Faculty_Brief | v3 | 2026-12-23 | v1, v2 |
 | Review 1 slides (online) | v2 | 2026-12-23 | v1 |
 | Review 1 questions and answers (online) | v2 | 2026-12-23 | v1 |
+| step4-build/docs/Gate_Results | v1 | 2026-12-24 | - |
 
 ## 2026-12-24
 - Created this repository with the work from steps 1 to 3.
+- Step 4 started: simulator, formula and learned risk, self-checking scheduler, recalibrated and averaged alternatives, with 26 automatic checks.
+- Go or no-go test run (7,360 runs, rule written first): the self-checking scheduler did not pass. The main claim is waiting for the project owner's decision.
+- Exploratory follow-up (1,980 runs): with a better-fitted formula, the learned risk keeps only a small lead.
 
 ## 2026-12-23
 - Added a conference shortlist.

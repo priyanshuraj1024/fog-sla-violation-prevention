@@ -2,7 +2,7 @@
 
 A simulation study of a fog scheduler that predicts which tasks will miss their deadlines, checks those predictions while it runs, and falls back to a simple formula where the predictions become unreliable.
 
-**Status (24 December 2026):** the literature review, test plan and proposal are written. The simulator has not been built yet, so there are no results to report.
+**Status (24 December 2026):** the simulator, both risk estimates and the self-checking scheduler are built. In the go or no-go test the self-checking scheduler did not lower deadline misses enough to be the main claim ([results](step4-build/docs/Gate_Results_v1.md)). The main claim is being decided.
 
 ## Problem
 
@@ -51,6 +51,7 @@ The full design is in [Test_Plan_v2.docx](step2-test-methods/Test_Plan_v2.docx).
 | [`step3-proposal/`](step3-proposal) | Project proposal and faculty brief |
 | [`review1/`](review1) | Source of the Review 1 slides |
 | [`target-conference/`](target-conference) | Conference shortlist |
+| [`step4-build/`](step4-build) | Simulator, risk predictors, schedulers, tests and early results |
 | [`REFERENCES.md`](REFERENCES.md) | Studies cited in the project |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version table and history |
 
