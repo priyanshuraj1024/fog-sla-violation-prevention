@@ -1,8 +1,8 @@
 # Predictive SLA-Violation Prevention in Fog Computing
 
-A simulation study of a fog scheduler that predicts which tasks will miss their deadlines, checks those predictions while it runs, and falls back to a simple formula where the predictions become unreliable.
+A simulation study of when a trained model predicts missed deadlines in fog scheduling better than a formula given the same information, and when it does not.
 
-**Status (24 December 2026):** the simulator, both risk estimates and the self-checking scheduler are built. In the go or no-go test the self-checking scheduler did not lower deadline misses enough to be the main claim ([results](step4-build/docs/Gate_Results_v1.md)). The main claim is being decided.
+**Status (24 December 2026):** the literature review, proposal, test plan, simulator, all comparison methods and a dashboard are done. The final experiments have not been run, so there are no final results.
 
 ## Problem
 
@@ -26,21 +26,22 @@ flowchart LR
 ```
 
 1. A calibrated Random Forest and a simple formula each estimate the probability that a task misses its deadline on each node.
-2. The scheduler takes tasks in earliest-deadline-first order and places each one using the estimate currently trusted on each node.
-3. As tasks finish, both estimates are scored against the real outcomes, separately for each node. A node uses the formula while the learned estimate is less reliable.
+2. The scheduler takes tasks in earliest-deadline-first order and places each one using the estimate under test. The rule stays the same, so any difference comes from the estimate.
+3. The formula is fitted in two ways: with the plain average and spread of past durations, and with a lognormal fit.
+4. A secondary experiment adds a run-time check that scores both estimates on each node and switches to the more reliable one.
 
-Predicting a violation before placement is not new. The contribution is limited to the per-node check and fallback. In a small feasibility check, the run-time check helped in one of four conditions, so the build starts with a go or no-go test.
+Predicting a violation before placement is not new, and neither is comparing learning with a heuristic. The contribution is limited to a controlled comparison of a learned and a formula-based miss probability inside one fog scheduling rule. In an early test on ten tuning seeds, the run-time check did not pass its preset mark, and the learned estimate was clearly ahead of the plain formula in 16 of 18 comparisons but ahead of the better-fitted one in only 4. These are not final results.
 
 ## Planned evaluation
 
 | Item | Plan |
 |---|---|
-| Baselines | Round Robin, least-loaded, cloud-only, EDF, earliest finish time, formula risk without ML, published methods re-implemented, and an oracle as upper reference |
+| Baselines | Round Robin, least-loaded, cloud-only, EDF, earliest finish time, formula risk without ML (two fits), published methods re-implemented, and an oracle as upper reference |
 | Workloads | Synthetic load and the Azure Functions 2021 trace |
 | Conditions | Load, noise, bursts, network delay and jitter, node slowdown and failure, workload shift, number of nodes, energy and cost |
 | Statistics | 30 paired seeds, 95% confidence intervals, Wilcoxon tests with Holm correction, effect sizes |
 
-The full design is in [Test_Plan_v2.docx](step2-test-methods/Test_Plan_v2.docx).
+The design and the fixed hypotheses are in [Test_Plan_v4.docx](step2-test-methods/Test_Plan_v4.docx). The research questions are in [Project_Proposal_v7.docx](step3-proposal/Project_Proposal_v7.docx).
 
 ## Repository layout
 

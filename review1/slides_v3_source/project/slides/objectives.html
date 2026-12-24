@@ -1,0 +1,11 @@
+<section id="objectives" class="dark">
+<h2>Aim and objectives</h2>
+<p style="font-size:50px;line-height:1.35;color:#F8F9F7;font-family:'EB Garamond',Georgia,serif;width:1560px">To design and evaluate a fog scheduler that predicts the risk of a missed deadline on each node, checks that prediction while it runs, and uses a simple formula where the prediction has become unreliable.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:56px 72px;margin-top:80px">
+<div><h3 style="font-size:36px">1. Simulate</h3><p style="font-size:32px;margin-top:8px">Build a software model of IoT devices, five fog nodes and one cloud server.</p></div>
+<div><h3 style="font-size:36px">2. Predict</h3><p style="font-size:32px;margin-top:8px">Estimate the chance of a missed deadline on each node in two ways: a trained model and a simple formula.</p></div>
+<div><h3 style="font-size:36px">3. Check and schedule</h3><p style="font-size:32px;margin-top:8px">Track which estimate is more reliable on each node, and use that one to choose where the task runs.</p></div>
+<div><h3 style="font-size:36px">4. Compare</h3><p style="font-size:32px;margin-top:8px">Test against standard and published schedulers under heavy load, node failure and changing workload.</p></div>
+</div>
+<aside>Our aim in one sentence: predict the risk, keep checking the prediction, and stop relying on it where it goes wrong. There are four objectives: simulate, predict, check and schedule, compare. Everything is software. We are not using physical IoT devices or sensors.</aside>
+</section>

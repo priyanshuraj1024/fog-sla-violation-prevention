@@ -6,25 +6,37 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 
 | Document | Current | Date | Earlier versions kept |
 |---|---|---|---|
-| target-conference/Conference_Shortlist | v1 | 2026-12-23 | - |
+| target-conference/Conference_Shortlist | v1 (FiCloud 2027 chosen 2026-12-24) | 2026-12-23 | - |
 | step1-litreview/Literature_Review_Table | v2 | 2026-12-23 | v1 |
 | step1-litreview/Literature_Review_Slides | v2 | 2026-12-23 | v1 |
 | step1-litreview/Research_Gaps_and_Novelty | v2 (novelty approved 2026-12-23) | 2026-12-23 | v1 |
 | step1-litreview/Reading_Notes | v2 (adds to v1) | 2026-12-23 | v1 (P1-P11) |
 | step2-test-methods/Test_Methodology_Survey | v2 | 2026-12-23 | v1 |
-| step2-test-methods/Test_Plan | v2 (approved 2026-12-23) | 2026-12-23 | v1 |
+| step2-test-methods/Test_Plan | v4 | 2026-12-24 | v1, v2, v3 |
 | step2-test-methods/feasibility_check | v1 (planning only) | 2026-12-23 | - |
-| step3-proposal/Project_Proposal | v3 | 2026-12-23 | v1, v2 |
-| step3-proposal/Faculty_Brief | v3 | 2026-12-23 | v1, v2 |
-| Review 1 slides (online) | v2 | 2026-12-23 | v1 |
-| Review 1 questions and answers (online) | v2 | 2026-12-23 | v1 |
-| step4-build/docs/Gate_Results | v1 | 2026-12-24 | - |
+| step3-proposal/Project_Proposal | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
+| step3-proposal/Faculty_Brief | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
+| Review 1 slides (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
+| Review 1 questions and answers (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
+| step4-build/docs/Gate_Results | v1, with Gate_Addendum v1 | 2026-12-24 | - |
 
 ## 2026-12-24
+- Proposal v4 and faculty brief v4 now match test plan v2: hypotheses, limits on cloud use, baseline details, the go or no-go test and reference [25].
+- Review 1 slides v3 and question sheet v3 carry the same changes. The wording on the run-time check stays cautious because the early test has no result yet.
 - Created this repository with the work from steps 1 to 3.
+- Target conference chosen by the project owner: FiCloud 2027 (deadline 10 March 2027), with IEEE CONECCT 2027 as fallback.
+- Main question chosen by the project owner: when machine learning beats a formula. The run-time check becomes a secondary, mostly negative result.
+- Proposal v5, faculty brief v5, Review 1 slides v4 and question sheet v4 carry the new question, new hypotheses, early figures marked as not final, and dates fitted to FiCloud 2027. Test plan v2 still has the old hypotheses and needs version 3.
+- Further search for work that compares learning with a formula: [26] to [29] added. The closest is [26], which compares bids and not miss probabilities.
+- Test plan v3: hypotheses for the new main question fixed before trace days 8-14 are opened; 78 seeds for the hypotheses and 30 elsewhere; labels for ties; variants that explain the lead of learning; E14 added.
+- Proposal v6, faculty brief v6, Review 1 slides v5 and question sheet v5 match test plan v3: 78 runs for the hypotheses and 30 elsewhere, the new E8, E9 and E14, and labels for ties.
+- Test plan v4: tuning showed that the risk threshold of 0.5 was poor and that the lead of learning depends on it. Each method now gets its own tuned threshold, the hypotheses are restated, the calibrated formula is a main method, and a second dispatch rule is added. Written before any scheduling run on trace days 8-14.
+- Proposal v7, faculty brief v7, Review 1 slides v6 and question sheet v6 match test plan v4. They correct one statement in v5 and v6: the claim that a better-fitted formula removes most of the lead of learning holds only at a risk threshold of 0.5. They also say that greedy scheduling and [18] beat our rule on the trace in tuning.
 - Step 4 started: simulator, formula and learned risk, self-checking scheduler, recalibrated and averaged alternatives, with 26 automatic checks.
-- Go or no-go test run (7,360 runs, rule written first): the self-checking scheduler did not pass. The main claim is waiting for the project owner's decision.
-- Exploratory follow-up (1,980 runs): with a better-fitted formula, the learned risk keeps only a small lead.
+- Go or no-go test run (7,360 runs, rule written first): the self-checking scheduler did not pass at a risk threshold of 0.5.
+- Exploratory follow-up (1,980 runs) with a log-normal fit of the durations.
+- Risk threshold tuned after a greedy rule beat every risk method at 0.5. The go or no-go test repeated at 0.02 (1,800 runs): the self-checking scheduler shows no reliable benefit.
+- Step 4 build extended: all baselines, failures, bursts, jitter, node scaling, dashboard, experiment list and analysis for test plan v4, with 72 automatic checks. Trace days 8-14 are locked until the freeze.
 
 ## 2026-12-23
 - Added a conference shortlist.

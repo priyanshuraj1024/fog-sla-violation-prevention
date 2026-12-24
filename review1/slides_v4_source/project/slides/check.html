@@ -1,0 +1,27 @@
+<section id="check">
+<h2>What the early test showed</h2>
+<div style="display:flex;gap:80px">
+<div style="width:800px">
+<h3>A better formula removes most of the lead</h3>
+<p style="margin-top:12px">Comparisons where the learned risk was clearly ahead, meaning fewer missed deadlines and a 95% interval above zero</p>
+<div style="position:relative;width:800px;height:300px;margin-top:32px">
+<p style="position:absolute;left:0;top:0px;width:800px;margin:0;line-height:40px;color:#17263A">Against the plain formula</p>
+<div style="position:absolute;left:0;top:48px;width:560px;height:64px;background:#E6ECEB"></div>
+<div style="position:absolute;left:0;top:48px;width:497px;height:64px;background:#0F6464"></div>
+<p style="position:absolute;left:584px;top:60px;width:200px;margin:0;line-height:40px;color:#17263A"><b>16 of 18</b></p>
+<p style="position:absolute;left:0;top:152px;width:800px;margin:0;line-height:40px;color:#17263A">Against the better-fitted formula</p>
+<div style="position:absolute;left:0;top:200px;width:560px;height:64px;background:#E6ECEB"></div>
+<div style="position:absolute;left:0;top:200px;width:124px;height:64px;background:#B34A12"></div>
+<p style="position:absolute;left:584px;top:212px;width:200px;margin:0;line-height:40px;color:#17263A"><b>4 of 18</b></p>
+</div>
+</div>
+<div style="width:784px">
+<h3>The run-time check did not help</h3>
+<p style="margin-top:12px">The idea was to switch a node to the formula when the learned risk became less reliable there.</p>
+<div class="box" style="margin-top:32px;padding:24px 32px"><h3>Pass mark, set in advance</h3><p>At least 0.5 points fewer missed deadlines in two or more of eight kinds of change</p></div>
+<div class="box" style="margin-top:20px;padding:24px 32px"><h3>Result: 0 of 8</h3><p>The effect ranged from 0.3 points better to 0.7 points worse. We now report the check as a secondary result.</p></div>
+</div>
+</div>
+<p class="foot">Early figures: Azure trace [25], 10 tuning runs per setting, 70% load. Right: at most 20% of tasks sent to the cloud. Not final results.</p>
+<aside>We ran one early test to choose our direction. On the left are 18 comparisons: nine conditions, each with two limits on cloud use. The learned risk was clearly ahead of the plain formula in 16 of them. Once we fitted the formula better, it was clearly ahead in only 4. Part of the apparent benefit of learning came from a poorly fitted formula. On the right is our first idea, the run-time check. We set the pass mark before running it, and it did not pass. That is why our main question changed. Please treat these figures as early. They come from ten tuning runs at one load, we did not correct the intervals for making many comparisons, and we tried the better fit after seeing the first results.</aside>
+</section>

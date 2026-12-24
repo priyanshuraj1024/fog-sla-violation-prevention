@@ -1,0 +1,14 @@
+<section id="closest">
+<h2>Closest work and where we differ</h2>
+<table style="font-size:25px">
+<tr><th style="width:23%">Study</th><th style="width:26%">What it estimates</th><th style="width:20%">Learned or formula</th><th style="width:31%">Both compared in one rule?</th></tr>
+<tr><td>Ghahramani et al., 2026 [26]</td><td>Bid of each factory machine</td><td>Both</td><td>Yes, but bids are cost scores, not miss probabilities</td></tr>
+<tr><td>Nava et al., 2025 [27]</td><td>Latency on edge and cloud</td><td>Both</td><td>Learned and heuristic schedulers compared; only abstract read</td></tr>
+<tr><td>Elmobark and Tamim, 2026, preprint [13]</td><td>Risk of a missed deadline on each node</td><td>Formula</td><td>No</td></tr>
+<tr><td>Vinitha et al., 2026 [18]</td><td>Latency and temperature on each node</td><td>Learned, calibrated</td><td>No</td></tr>
+<tr><td>Sonmez et al., 2021 [20]</td><td>Success or failure on each target</td><td>Learned</td><td>Full paper not yet read</td></tr>
+<tr style="background:#CFE3E1"><td><b>This project</b></td><td><b>Risk of a missed deadline on each node</b></td><td><b>Both, formula fitted two ways</b></td><td><b>Yes, with the same information</b></td></tr>
+</table>
+<p class="foot">[26] and [27] come from a further search on 24 December 2026. They are not among the 22 reviewed studies.</p>
+<aside>This is the most important literature slide. Predicting before placement is not new. Sonmez did it in 2021, and Vinitha predicts for each node with a calibrated model. Comparing learning with a heuristic is not new either. The closest is Ghahramani. They put a heuristic bid and learned bids into the same rule for factory machines. The simple learned model stayed close to the heuristic, and a ranking model did better. But their bid is a cost score, the learned models use extra inputs, and there is no cloud or node failure. Our difference is the last row: both sides give the probability of a missed deadline, get the same information, and each gets its own tuned risk limit.</aside>
+</section>
