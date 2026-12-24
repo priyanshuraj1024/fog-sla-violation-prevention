@@ -14,10 +14,10 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step2-test-methods/Test_Methodology_Survey | v2 | 2026-12-23 | v1 |
 | step2-test-methods/Test_Plan | v3 | 2026-12-24 | v1, v2 |
 | step2-test-methods/feasibility_check | v1 (planning only) | 2026-12-23 | - |
-| step3-proposal/Project_Proposal | v5 | 2026-12-24 | v1, v2, v3, v4 |
-| step3-proposal/Faculty_Brief | v5 | 2026-12-24 | v1, v2, v3, v4 |
-| Review 1 slides (online) | v4 | 2026-12-24 | v1, v2, v3 |
-| Review 1 questions and answers (online) | v4 | 2026-12-24 | v1, v2, v3 |
+| step3-proposal/Project_Proposal | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
+| step3-proposal/Faculty_Brief | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
+| Review 1 slides (online) | v5 | 2026-12-24 | v1, v2, v3, v4 |
+| Review 1 questions and answers (online) | v5 | 2026-12-24 | v1, v2, v3, v4 |
 
 ## 2026-12-24
 - Proposal v4 and faculty brief v4 now match test plan v2: hypotheses, limits on cloud use, baseline details, the go or no-go test and reference [25].
@@ -28,6 +28,7 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 - Proposal v5, faculty brief v5, Review 1 slides v4 and question sheet v4 carry the new question, new hypotheses, early figures marked as not final, and dates fitted to FiCloud 2027. Test plan v2 still has the old hypotheses and needs version 3.
 - Further search for work that compares learning with a formula: [26] to [29] added. The closest is [26], which compares bids and not miss probabilities.
 - Test plan v3: hypotheses for the new main question fixed before trace days 8-14 are opened; 78 seeds for the hypotheses and 30 elsewhere; labels for ties; variants that explain the lead of learning; E14 added.
+- Proposal v6, faculty brief v6, Review 1 slides v5 and question sheet v5 match test plan v3: 78 runs for the hypotheses and 30 elsewhere, the new E8, E9 and E14, and labels for ties.
 
 ## 2026-12-23
 - Added a conference shortlist.

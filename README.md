@@ -41,7 +41,7 @@ Predicting a violation before placement is not new, and neither is comparing lea
 | Conditions | Load, noise, bursts, network delay and jitter, node slowdown and failure, workload shift, number of nodes, energy and cost |
 | Statistics | 30 paired seeds, 95% confidence intervals, Wilcoxon tests with Holm correction, effect sizes |
 
-The design and the fixed hypotheses are in [Test_Plan_v3.docx](step2-test-methods/Test_Plan_v3.docx). The research questions are in [Project_Proposal_v5.docx](step3-proposal/Project_Proposal_v5.docx).
+The design and the fixed hypotheses are in [Test_Plan_v3.docx](step2-test-methods/Test_Plan_v3.docx). The research questions are in [Project_Proposal_v6.docx](step3-proposal/Project_Proposal_v6.docx).
 
 ## Repository layout
 
