@@ -1,6 +1,6 @@
 """Simulation settings. Sources are given in Table 3 of Test_Plan_v2; values marked
 (assumption) are ours and have no published source."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 REFERENCE_MIPS = 4000.0  # task work is expressed in seconds on a node of this speed
 
@@ -20,6 +20,14 @@ class SystemConfig:
     idle_power_ratio: float = 0.65
     cloud_price_per_s: float = 1.0       # relative units (assumption)
     cloud_price_per_mb: float = 0.1      # relative units (assumption)
+    failure_notice_s: float = 0.5        # time until the scheduler learns of a failure (assumption)
+
+    def with_fog_nodes(self, n):
+        """n fog nodes with the same mix of speeds; n must be a multiple of five."""
+        times, rest = divmod(n, len(self.fog_mips))
+        if rest or not times:
+            raise ValueError("the number of fog nodes must be a multiple of the base five")
+        return replace(self, fog_mips=self.fog_mips * times, fog_delay_s=self.fog_delay_s * times)
 
     @property
     def n_fog(self):
@@ -28,6 +36,13 @@ class SystemConfig:
     @property
     def fog_speeds(self):
         return tuple(m / REFERENCE_MIPS for m in self.fog_mips)
+
+    @property
+    def fog_active_power(self):
+        """Watts of each node while busy; grows linearly with speed."""
+        low, high = self.fog_power_w
+        slow, fast = min(self.fog_mips), max(self.fog_mips)
+        return tuple(low + (high - low) * (m - slow) / max(fast - slow, 1e-9) for m in self.fog_mips)
 
     @property
     def cloud_speed(self):
@@ -50,3 +65,6 @@ class CheckConfig:
 WARMUP_SHARE = 0.10
 TASKS_PER_RUN = 5000
 CONDITIONS = ("C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8")
+FAILURES = ("F1", "F2")          # one or two fog nodes down from mid-run to 80% of the run
+BURSTS = ("B1", "B2")            # moderate and heavy on-off arrivals (synthetic load)
+NOISE = ("N0.1", "N1.0")         # true variation of durations; schedulers still assume 0.5

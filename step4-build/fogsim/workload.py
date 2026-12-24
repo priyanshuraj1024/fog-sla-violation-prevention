@@ -11,6 +11,8 @@ SYNTHETIC_CV = 0.5
 CLOUD_DELAY_AFTER_C4 = 0.300
 SLOWDOWN_FACTOR_C2 = 0.4
 ANNOUNCED_MIPS_C3 = (2400.0, 5000.0, 4000.0, 3000.0, 2000.0)
+BURST_SWING = {"B1": 0.5, "B2": 0.9}  # arrival rate is (1 + swing) or (1 - swing) times the mean
+BURST_PERIOD_S = 10.0                 # mean length of a busy or quiet spell (assumption)
 
 
 @dataclass
@@ -27,6 +29,8 @@ class Workload:
     true_speed: list = field(default_factory=list)
     told_speed: list = field(default_factory=list)
     cloud_delay: list = field(default_factory=list)
+    delay_factor: np.ndarray | None = None        # per-task jitter of the cloud delay
+    outages: list = field(default_factory=list)   # (node, start, end)
 
     def __len__(self):
         return len(self.arrival)
@@ -45,6 +49,23 @@ def synthetic_tasks(rng, n, firm_share):
     return estimate, np.full(n, SYNTHETIC_CV), estimate * lognormal_unit_mean(rng, SYNTHETIC_CV, n), deadline
 
 
+def _bursty(rng, gaps, swing):
+    """Turn Poisson gaps into on-off arrivals with the same mean rate."""
+    arrival = np.cumsum(gaps)
+    out, busy, start, passed = np.empty_like(arrival), rng.random() < 0.5, 0.0, 0.0
+    i = 0
+    while i < len(arrival):
+        length = rng.exponential(BURST_PERIOD_S)
+        rate = 1 + swing if busy else 1 - swing
+        while i < len(arrival) and arrival[i] <= passed + length * rate:
+            out[i] = start + (arrival[i] - passed) / rate
+            i += 1
+        passed += length * rate
+        start += length
+        busy = not busy
+    return np.diff(out, prepend=0.0)
+
+
 def _scaled_arrivals(starts, work, load, capacity):
     """Keep the real arrival pattern but stretch time so that work / capacity = load."""
     gaps = np.diff(starts, prepend=starts[0])
@@ -53,7 +74,7 @@ def _scaled_arrivals(starts, work, load, capacity):
 
 
 def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
-                  n=TASKS_PER_RUN, cloud_delay=None):
+                  n=TASKS_PER_RUN, cloud_delay=None, jitter=0.0):
     """kind: 'synthetic', 'trace' or 'tracelog'. For the trace, `seed` picks a block of
     invocations. 'tracelog' is the same task stream, but schedulers know each function's
     mean and variation from a log-normal fit instead of the plain average and SD."""
@@ -66,6 +87,12 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
         estimate, cv, work, deadline = (np.concatenate(p) for p in zip(first, second))
         mean_work = 0.5 * (np.mean([1028, 4280]) + np.mean([100, 372])) / REFERENCE_MIPS
         gaps = rng.exponential(mean_work / (load * capacity), n)
+        if condition in BURST_SWING:
+            gaps = _bursty(np.random.default_rng([seed, 13]), gaps, BURST_SWING[condition])
+        elif condition.startswith("N"):
+            work = estimate * lognormal_unit_mean(np.random.default_rng([seed, 17]), float(condition[1:]), n)
+    elif condition in BURST_SWING or condition.startswith("N"):
+        raise ValueError(f"{condition} is defined for synthetic load only")
     elif kind in ("trace", "tracelog"):
         fid, starts, work = trace.block(seed, n)
         if condition == "C1":
@@ -111,10 +138,15 @@ def make_workload(kind, condition, seed, load, cfg=SystemConfig(), trace=None,
         fast = int(np.argmax(speeds))
         true_speed[fast] += [(t1, SLOWDOWN_FACTOR_C2 * speeds[fast]), (t2, speeds[fast])]
     elif condition == "C3":
-        for i, mips in enumerate(ANNOUNCED_MIPS_C3):
+        for i in range(cfg.n_fog):
+            mips = ANNOUNCED_MIPS_C3[i % len(ANNOUNCED_MIPS_C3)]
             true_speed[i].append((t1, mips / REFERENCE_MIPS))
             told_speed[i].append((t1, mips / REFERENCE_MIPS))
     elif condition == "C4":
         delay.append((t1, CLOUD_DELAY_AFTER_C4))
-    return Workload(arrival, estimate, cv, work, deadline, size, t1, t2,
-                    true_speed, told_speed, delay)
+    down = {"F1": [int(np.argmax(speeds))],
+            "F2": [int(np.argmax(speeds)), int(np.argmin(speeds))]}.get(condition, [])
+    factor = (lognormal_unit_mean(np.random.default_rng([seed, 19]), jitter, n) if jitter
+              else np.ones(n))
+    return Workload(arrival, estimate, cv, work, deadline, size, t1, t2, true_speed,
+                    told_speed, delay, factor, [(i, t1, t2) for i in down])

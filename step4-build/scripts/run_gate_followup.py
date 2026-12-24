@@ -8,7 +8,7 @@ from pathlib import Path
 os.environ.setdefault("OMP_NUM_THREADS", "1")  # one thread per worker process
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fogsim.config import CONDITIONS  # noqa: E402
-from fogsim.experiment import ROOT, run_batch  # noqa: E402
+from fogsim.experiment import ROOT, RunSpec, run_batch  # noqa: E402
 from fogsim.trace import TUNING_SEEDS  # noqa: E402
 
 LOAD = 0.7
@@ -17,7 +17,7 @@ STRONGER = ("learned", "check", "recal", "recal_w200", "average", "formula", "ch
 
 
 def specs():
-    return [(kind, condition, cap, "nominal", seed, method, LOAD)
+    return [RunSpec(kind, condition, cap, "nominal", seed, method, LOAD)
             for kind, methods in (("tracelog", STRONGER), ("trace", STRONGER[-1:]),
                                   ("synthetic", STRONGER[-1:]))
             for cap in ("0.2", "none") for condition in CONDITIONS

@@ -1,9 +1,11 @@
 """The two estimates of the probability that a task misses its deadline on each target."""
 import numpy as np
 from numba import njit
-from scipy.special import ndtr
+from scipy.special import expit, ndtr
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.isotonic import IsotonicRegression
+from sklearn.linear_model import LinearRegression
+from sklearn.neural_network import MLPClassifier
 
 
 def formula_risk(mean, variance, room):
@@ -62,3 +64,52 @@ def fit_learned_risk(x, y, x_cal, y_cal, trees=60, min_leaf=20, seed=0, jobs=-1)
     calibrator = IsotonicRegression(out_of_bounds="clip", y_min=0.001, y_max=0.999)
     calibrator.fit(forest.predict_proba(x_cal)[:, 1], y_cal)
     return LearnedRisk(forest, calibrator)
+
+
+class TwoStageModel:
+    """Per target: a small neural network for success and a linear regression for service
+    time. Predictions use the weights directly, which is faster than scikit-learn."""
+
+    def __init__(self, x, y, latency, target, n_targets, hidden=(16,), seed=0):
+        self.mean, self.scale = x.mean(axis=0), x.std(axis=0) + 1e-9
+        z = self._scaled(x)
+        self.networks, self.lines = [], []
+        for i in range(n_targets):
+            own = target == i
+            net = MLPClassifier(hidden, early_stopping=True, max_iter=200, random_state=seed)
+            net.fit(z[own], 1 - y[own])
+            self.networks.append((net.coefs_, net.intercepts_))
+            line = LinearRegression().fit(z[own], latency[own])
+            self.lines.append((line.coef_, line.intercept_))
+
+    def _scaled(self, x):
+        return np.clip((x - self.mean) / self.scale, -10, 10)
+
+    def success(self, z, i):
+        weights, bias = self.networks[i]
+        for w, b in zip(weights[:-1], bias[:-1]):
+            z = np.maximum(z @ w + b, 0)
+        return expit(z @ weights[-1] + bias[-1])[..., 0]
+
+    def __call__(self, features):
+        z = self._scaled(features)
+        return (np.array([self.success(row, i) for i, row in enumerate(z)]),
+                np.array([row @ w + b for row, (w, b) in zip(z, self.lines)]))
+
+
+class LatencyBound:
+    """LightGBM latency model with per-target conformal bounds, settings of [18]. It
+    predicts the logarithm of latency (ours), because durations are heavy-tailed."""
+
+    def __init__(self, x, latency, x_cal, latency_cal, target_cal, n_targets, seed=0):
+        from lightgbm import LGBMRegressor
+
+        from .baselines import conformal_offset
+        model = LGBMRegressor(n_estimators=300, max_depth=8, learning_rate=0.05, num_leaves=63,
+                              random_state=seed, n_jobs=4, verbose=-1)
+        self.booster = model.fit(x, np.log(latency)).booster_
+        residual = np.log(latency_cal) - self.log_latency(x_cal)
+        self.offset = np.array([conformal_offset(residual[target_cal == i]) for i in range(n_targets)])
+
+    def log_latency(self, features):
+        return self.booster.predict(features, num_threads=1)

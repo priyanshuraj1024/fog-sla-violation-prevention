@@ -10,6 +10,11 @@ from .risk import formula_risk
 
 class Policy:
     uses_cap = True
+    central_queue = False  # True if tasks wait at the scheduler until a node is free
+
+    def order(self, sim, tasks):
+        """Order in which waiting tasks are placed: earliest deadline first."""
+        return sorted(tasks, key=sim.absolute_deadline.__getitem__)
 
     def start(self, sim):
         pass
@@ -22,7 +27,7 @@ class LeastLoaded(Policy):
     def choose(self, sim, k):
         _, mean, _, _ = sim.observe(k)
         backlog = mean[:sim.cloud] - [sim.w.estimate[k] / n.told_speed.at(sim.env.now) for n in sim.nodes]
-        return np.argmin(backlog)
+        return min(sim.usable_fog(), key=backlog.__getitem__)
 
 
 class CloudOnly(Policy):
@@ -52,16 +57,16 @@ class RandomDispatch(Policy):
         self.features = []
 
     def choose(self, sim, k):
-        self.features.append((k, sim.observe(k)))
+        self.features.append((k, sim.env.now, sim.observe(k)))
         speeds = np.array(sim.cfg.fog_speeds)
         p = np.append(speeds / speeds.sum() * 5 / 6, 1 / 6)
         return self.rng.choice(len(p), p=p)
 
 
-def dispatch_rule(risk, mean, theta, cloud_allowed):
+def dispatch_rule(risk, mean, theta, cloud_allowed, fog_nodes=None):
     """Lowest-risk fog node if any is below theta; otherwise the cloud if it is safer."""
     c = len(risk) - 1
-    fog = min(range(c), key=lambda i: (risk[i], mean[i]))
+    fog = min(range(c) if fog_nodes is None else fog_nodes, key=lambda i: (risk[i], mean[i]))
     if risk[fog] < theta or not cloud_allowed:
         return fog
     return c if risk[c] < risk[fog] else fog
@@ -82,7 +87,8 @@ class RiskPolicy(Policy):
         formula = formula_risk(mean, variance, room)
         learned = self.model(features) if self.model else None
         risk = self.risk(features, learned, formula)
-        target = dispatch_rule(risk, mean, sim.cfg.theta, sim.cloud_allowed())
+        target = dispatch_rule(risk, mean, sim.cfg.theta, sim.cloud_allowed(),
+                               sim.usable_fog())
         target = self.probe(sim, target, learned, formula)
         if self.needs_feedback:
             self.expect(sim, k, target, learned, formula)
@@ -141,10 +147,9 @@ class SelfChecking(RiskPolicy):
 
     def probe(self, sim, target, learned, formula):
         if self.check.probe_share and self.rng.random() < self.check.probe_share:
-            safe = [i for i in range(sim.cloud + 1)
+            safe = [i for i in sim.usable()
                     if i != target and len(self.recent(i)) < self.check.min_outcomes
-                    and max(learned[i], formula[i]) < sim.cfg.theta
-                    and (i != sim.cloud or sim.cloud_allowed())]
+                    and max(learned[i], formula[i]) < sim.cfg.theta]
             if safe:
                 return safe[self.rng.integers(len(safe))]
         return target
