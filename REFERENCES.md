@@ -1,6 +1,6 @@
 # References
 
-Numbers match the project documents. [1] to [11] are the papers called P1 to P11 there. [13], [16] and [24] are preprints. [17] is used only for the cloud delay setting.
+Numbers match the project documents. [1] to [11] are the papers called P1 to P11 there. [13], [16], [24] and [29] are preprints. [17] is used only for the cloud delay setting, and [25] is the source of the Azure trace.
 
 \[1] S. Hashemifar and A. Rajabzadeh, “Optimal service provisioning in IoT fog-based environment for QoS-aware delay-sensitive application,” Comput. Electr. Eng., vol. 111, 108984, 2023.
 
@@ -49,3 +49,13 @@ Numbers match the project documents. [1] to [11] are the papers called P1 to P11
 \[23] M. Georgiades et al., “Enhanced vehicular edge offloading through SLA-based deep reinforcement learning and risk-aware bandits,” IEEE Trans. Netw. Serv. Manag., vol. 23, pp. 8338–8351, 2026.
 
 \[24] A. Antoniadis et al., “A switching framework for online interval scheduling with predictions,” arXiv:2511.16194, 2025.
+
+\[25] Y. Zhang et al., “Faster and cheaper serverless computing on harvested resources,” Proc. ACM SOSP, pp. 724–739, 2021.
+
+\[26] M. Ghahramani, Y. Qiao, and M. Zhou, “Edge-AI-driven learning-to-rank for decentralized task allocation in circular smart manufacturing,” IEEE Internet Things J., early access, 2026, doi: 10.1109/JIOT.2026.3762063.
+
+\[27] J. J. Nava, J. J. Lee, and H. Lee, “Machine learning-augmented FaaS scheduling on the edge-cloud continuum,” Proc. CCIOT, pp. 99–107, 2025.
+
+\[28] G. Christofidi, K. Papaioannou, and T. D. Doudali, “Is machine learning necessary for cloud resource usage forecasting?” Proc. ACM SoCC, pp. 544–554, 2023.
+
+\[29] R. Zakerian, “When do LLM agents help? Deadline-aware mixed-criticality task scheduling at the autonomous-vehicle edge,” arXiv:2608.19557, 2026.

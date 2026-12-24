@@ -6,7 +6,7 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 
 | Document | Current | Date | Earlier versions kept |
 |---|---|---|---|
-| target-conference/Conference_Shortlist | v1 | 2026-12-23 | - |
+| target-conference/Conference_Shortlist | v1 (FiCloud 2027 chosen 2026-12-24) | 2026-12-23 | - |
 | step1-litreview/Literature_Review_Table | v2 | 2026-12-23 | v1 |
 | step1-litreview/Literature_Review_Slides | v2 | 2026-12-23 | v1 |
 | step1-litreview/Research_Gaps_and_Novelty | v2 (novelty approved 2026-12-23) | 2026-12-23 | v1 |
@@ -14,15 +14,19 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step2-test-methods/Test_Methodology_Survey | v2 | 2026-12-23 | v1 |
 | step2-test-methods/Test_Plan | v2 (approved 2026-12-23) | 2026-12-23 | v1 |
 | step2-test-methods/feasibility_check | v1 (planning only) | 2026-12-23 | - |
-| step3-proposal/Project_Proposal | v4 | 2026-12-24 | v1, v2, v3 |
-| step3-proposal/Faculty_Brief | v4 | 2026-12-24 | v1, v2, v3 |
-| Review 1 slides (online) | v3 | 2026-12-24 | v1, v2 |
-| Review 1 questions and answers (online) | v3 | 2026-12-24 | v1, v2 |
+| step3-proposal/Project_Proposal | v5 | 2026-12-24 | v1, v2, v3, v4 |
+| step3-proposal/Faculty_Brief | v5 | 2026-12-24 | v1, v2, v3, v4 |
+| Review 1 slides (online) | v4 | 2026-12-24 | v1, v2, v3 |
+| Review 1 questions and answers (online) | v4 | 2026-12-24 | v1, v2, v3 |
 
 ## 2026-12-24
 - Proposal v4 and faculty brief v4 now match test plan v2: hypotheses, limits on cloud use, baseline details, the go or no-go test and reference [25].
 - Review 1 slides v3 and question sheet v3 carry the same changes. The wording on the run-time check stays cautious because the early test has no result yet.
 - Created this repository with the work from steps 1 to 3.
+- Target conference chosen by the project owner: FiCloud 2027 (deadline 10 March 2027), with IEEE CONECCT 2027 as fallback.
+- Main question chosen by the project owner: when machine learning beats a formula. The run-time check becomes a secondary, mostly negative result.
+- Proposal v5, faculty brief v5, Review 1 slides v4 and question sheet v4 carry the new question, new hypotheses, early figures marked as not final, and dates fitted to FiCloud 2027. Test plan v2 still has the old hypotheses and needs version 3.
+- Further search for work that compares learning with a formula: [26] to [29] added. The closest is [26], which compares bids and not miss probabilities.
 
 ## 2026-12-23
 - Added a conference shortlist.

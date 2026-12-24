@@ -1,0 +1,20 @@
+<section id="experiments">
+<h2 style="margin-bottom:32px">Experiment plan</h2>
+<table style="font-size:25px">
+<tr><th style="width:29%">Question</th><th style="width:27%">What we change</th><th style="width:44%">Levels</th></tr>
+<tr style="background:#CFE3E1"><td><b>When does learning beat a formula?</b></td><td>The risk estimate, same rule</td><td>Learned risk, plain formula, better-fitted formula</td></tr>
+<tr style="background:#CFE3E1"><td><b>Does the answer hold after a change?</b></td><td>Conditions halfway through a run</td><td>Eight kinds, such as a slower node or new task mix</td></tr>
+<tr><td>Do the added parts help?</td><td>Add, remove or replace one part</td><td>Nine variants, such as recalibration</td></tr>
+<tr><td>Are the estimates accurate?</td><td>Type of estimate</td><td>Three learned models and both formulas</td></tr>
+<tr><td>Does it handle heavy load?</td><td>System load</td><td>50%, 70%, 85%, 95%, 110%</td></tr>
+<tr><td>Does it handle uncertainty?</td><td>Variation in execution time</td><td>0.1, 0.5, 1</td></tr>
+<tr><td>Does it handle bursts?</td><td>Arrival pattern</td><td>None, moderate, heavy</td></tr>
+<tr><td>Does it survive failures?</td><td>Fog node health</td><td>Normal, one slowed, one down, two down</td></tr>
+<tr><td>Does the network matter?</td><td>Cloud delay and jitter</td><td>20 to 200 ms, with 0 to 50% jitter</td></tr>
+<tr><td>Does it scale?</td><td>Number of fog nodes</td><td>10, 20, 40</td></tr>
+<tr><td>Does it hold on real load?</td><td>Source of tasks</td><td>Synthetic, Azure Functions 2021 trace [25]</td></tr>
+<tr><td>What if cloud use is limited?</td><td>Largest share sent to the cloud</td><td>5%, 10%, 20%, no cap</td></tr>
+</table>
+<p class="foot">Speeds, task sizes and deadlines follow [5]. The 20 ms lower delay follows a measurement study [17].</p>
+<aside>Each row is one question. The two highlighted rows matter most. In the first, we keep the scheduling rule and change only the risk estimate. In the second, something changes halfway through a run, and we see whether the answer still holds. The third row covers the parts we could add, such as the run-time check. If a part does not help, we will say so. The variation in execution time is the standard deviation divided by the mean. The Azure trace gives real arrival times and durations. It has no deadlines, so we set those ourselves.</aside>
+</section>
