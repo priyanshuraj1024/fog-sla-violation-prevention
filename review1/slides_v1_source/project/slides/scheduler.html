@@ -1,0 +1,24 @@
+<section id="scheduler">
+<h2>How the scheduler decides</h2>
+<div style="display:flex;gap:80px">
+<div style="width:860px;display:flex;flex-direction:column;gap:20px">
+<div class="box" style="padding:24px 32px"><h3>1. Take the task with the earliest deadline</h3></div>
+<div class="box" style="padding:24px 32px"><h3>2. Predict its risk on five fog nodes and the cloud</h3></div>
+<div class="box" style="padding:24px 32px;background:#CFE3E1"><h3>3. Is any fog node below the risk limit?</h3><p><b>Yes:</b> send it to the fog node with the lowest risk. A tie goes to the earliest expected finish.</p><p><b>No:</b> send it to the cloud if that is less risky. Otherwise use the least risky fog node.</p></div>
+<div class="box" style="padding:24px 32px"><h3>4. Record the prediction and the real outcome</h3></div>
+</div>
+<div style="width:724px">
+<table style="width:724px;font-size:28px">
+<tr><th style="width:60%">Example task</th><th style="width:40%">Predicted risk</th></tr>
+<tr><td>Fog node 1</td><td>0.72</td></tr>
+<tr><td>Fog node 2</td><td>0.41</td></tr>
+<tr style="background:#CFE3E1"><td><b>Fog node 3, chosen</b></td><td><b>0.12</b></td></tr>
+<tr><td>Fog node 4</td><td>0.35</td></tr>
+<tr><td>Fog node 5</td><td>0.90</td></tr>
+<tr><td>Cloud</td><td>0.20</td></tr>
+</table>
+<p style="margin-top:28px">Made-up values to show the rule. The starting risk limit is 0.5, and we will also test 0.3 and 0.7.</p>
+</div>
+</div>
+<aside>The rule is short enough to explain to any operator. We take the most urgent task first. We ask the predictor for the risk on every node. If any fog node is below the limit, we use the safest one. If none is, we compare with the cloud. In the example, node 3 has the lowest risk among fog nodes and is under 0.5, so the task goes there. These numbers are only an illustration, not results.</aside>
+</section>

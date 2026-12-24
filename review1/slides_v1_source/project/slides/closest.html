@@ -1,0 +1,14 @@
+<section id="closest">
+<h2>Closest work and where we differ</h2>
+<table style="font-size:25px">
+<tr><th style="width:22%">Study</th><th style="width:21%">Source of the risk value</th><th style="width:21%">How it is used</th><th style="width:20%">Probability quality checked</th><th style="width:16%">Node failure tested</th></tr>
+<tr><td>Waseem Ahmed and Kavitha, 2026 [10]</td><td>Learned neural network</td><td>One input to a DRL agent</td><td>Error only, no calibration</td><td>No</td></tr>
+<tr><td>Tuli et al. (GOSH), 2022 [12]</td><td>Learned QoS model with uncertainty</td><td>Guides placement search</td><td>Error only, no calibration</td><td>No</td></tr>
+<tr><td>Elmobark and Tamim, 2026, preprint [13]</td><td>Analytical formula</td><td>Scores each candidate node</td><td>Brier score, no curve</td><td>Yes</td></tr>
+<tr><td>Yamsani and Chenna Reddy, 2026 [14]</td><td>Weighted score</td><td>Input, filter and penalty in a DRL agent</td><td>Not reported</td><td>Not reported</td></tr>
+<tr><td>Babu and Potti, 2026 [15]</td><td>Probability of a late finish</td><td>Switches a DRL agent to a safer policy</td><td>Not reported</td><td>Not reported</td></tr>
+<tr style="background:#CFE3E1"><td><b>This project (planned)</b></td><td><b>Learned, calibrated, per task and node</b></td><td><b>Directly picks the node</b></td><td><b>Brier score and reliability curve</b></td><td><b>Yes</b></td></tr>
+</table>
+<p class="foot">DRL: deep reinforcement learning. QoS: quality of service. “Not reported” means we did not find it in the paper.</p>
+<aside>This is the most important literature slide. Using risk in scheduling is not a new idea, and we do not claim it is. The closest paper is Elmobark and Tamim, a 2026 preprint that is not yet peer reviewed. They score each node with a formula, and a simple hand-written safe rule did best, with 2.27 percent misses. Their model is not learned from data, has no cloud tier, and is not tested when the workload changes. The other papers place risk inside a deep reinforcement learning agent, so it is hard to see how much the risk value itself helps. Our combination is a learned and calibrated probability for each task and node, which directly picks the node, and an ablation that measures how much it helps.</aside>
+</section>

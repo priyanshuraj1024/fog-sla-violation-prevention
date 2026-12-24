@@ -1,0 +1,10 @@
+<section id="judging">
+<h2>How we will judge the result</h2>
+<div class="row">
+<div class="box" style="flex:1"><h3>Compared against</h3><ul style="margin-top:16px;font-size:29px"><li>First come, first served</li><li>Earliest deadline first</li><li>Earliest finish time</li><li>Semi-greedy rule based on [5]</li><li>Safe deadline-aware rule, as in [13]</li><li>Oracle that knows the true times, as an upper reference</li></ul></div>
+<div class="box" style="flex:1"><h3>Measured by</h3><ul style="margin-top:16px;font-size:29px"><li><b>SLA violation rate</b>, the main measure</li><li>Average and 95th percentile response time</li><li>Total lateness</li><li>Fog use and share sent to the cloud</li><li>Time taken per decision</li></ul></div>
+<div class="box" style="flex:1"><h3>Checked with</h3><ul style="margin-top:16px;font-size:29px"><li>30 repeated runs per setting</li><li>The same tasks for every scheduler in a run</li><li>95% confidence intervals</li><li>Wilcoxon test with Holm correction</li><li>Effect size</li></ul></div>
+</div>
+<p class="lead" style="margin-top:48px;width:1560px"><b>Hypothesis:</b> at 85% load or more, and when execution times vary, our scheduler has a lower violation rate than earliest deadline first and earliest finish time.</p>
+<aside>We compare with simple rules and with strong ones. The safe rule is included on purpose, because it won in the closest paper. The oracle is not a real scheduler. It knows the true execution times and shows how much room for improvement is left. Every scheduler gets exactly the same tasks in each run, so the comparison is fair. The Wilcoxon test tells us whether a difference is likely to be real, and Holm correction adjusts for making several comparisons.</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="closest">
+<h2>Closest work and where we differ</h2>
+<table style="font-size:25px">
+<tr><th style="width:22%">Study</th><th style="width:23%">What it predicts</th><th style="width:16%">Source</th><th style="width:19%">Checked while running</th><th style="width:20%">If it becomes unreliable</th></tr>
+<tr><td>Vinitha et al., 2026 [18]</td><td>Latency and temperature on each node</td><td>Learned, calibrated</td><td>Periodic recalibration</td><td>Not described</td></tr>
+<tr><td>Puranik and Sonare, 2026 [19]</td><td>Total cloud workload</td><td>Learned</td><td>Error of the last forecast</td><td>Learning agent may weigh it less</td></tr>
+<tr><td>Elmobark and Tamim, 2026, preprint [13]</td><td>Risk of a missed deadline on each node</td><td>Formula</td><td>No</td><td>Not applicable</td></tr>
+<tr><td>Sonmez et al., 2021 [20]</td><td>Success or failure on each target</td><td>Learned</td><td>Full paper not yet read</td><td>Full paper not yet read</td></tr>
+<tr><td>Kalmani et al., 2026 [22]</td><td>Risk of harmful traffic</td><td>Learned, calibrated</td><td>No</td><td>Not described</td></tr>
+<tr style="background:#CFE3E1"><td><b>This project (planned)</b></td><td><b>Risk of a missed deadline on each node</b></td><td><b>Learned and formula</b></td><td><b>Both scored on each node</b></td><td><b>That node uses the formula</b></td></tr>
+</table>
+<p class="foot">Risk values also appear inside the schedulers in [10], [12], [14], [15] and [23]. For [20] we have read the abstract, introduction and code.</p>
+<aside>This is the most important literature slide. Predicting before placement is not a new idea, and we do not claim it is. Sonmez did it in 2021, and Vinitha predicts for each node with a calibrated model. The closest run-time check is Puranik and Sonare. They check a forecast of total cloud workload, not the risk of a task on a node, and the check gave no measurable benefit in five short runs. Elmobark and Tamim estimate the same risk as we do, but with a formula only. Kalmani shows why a check may be needed: on later data the calibration became much worse and the deadline benefit nearly disappeared, although that result comes from one run. Our difference is the last row: we score both estimates on every node while the system runs, and switch that node to the formula when the learned estimate is the less reliable one.</aside>
+</section>

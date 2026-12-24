@@ -1,0 +1,23 @@
+<section id="check">
+<h2>How the run-time check works</h2>
+<div style="display:flex;gap:72px">
+<div style="width:760px;display:flex;flex-direction:column;gap:20px">
+<div class="box" style="padding:24px 32px"><h3>1. A task finishes on a node</h3><p>We now know whether it met its deadline.</p></div>
+<div class="box" style="padding:24px 32px"><h3>2. Score both estimates on that node</h3><p>The Brier score is the average squared gap between predicted risk and outcome. Lower is better.</p></div>
+<div class="box" style="padding:24px 32px;background:#CFE3E1"><h3>3. Is the learned estimate clearly worse?</h3><p><b>Yes:</b> this node uses the formula.</p><p><b>No:</b> it keeps, or returns to, the learned estimate.</p></div>
+</div>
+<div style="width:832px">
+<table style="width:832px;font-size:27px">
+<tr><th style="width:22%">Recent score</th><th style="width:23%">Learned</th><th style="width:23%">Formula</th><th style="width:32%">Estimate used</th></tr>
+<tr><td>Fog node 1</td><td>0.08</td><td>0.11</td><td>Learned</td></tr>
+<tr><td>Fog node 2</td><td>0.09</td><td>0.12</td><td>Learned</td></tr>
+<tr style="background:#CFE3E1"><td><b>Fog node 3</b></td><td><b>0.21</b></td><td><b>0.13</b></td><td><b>Formula</b></td></tr>
+<tr><td>Fog node 4</td><td>0.10</td><td>0.10</td><td>Learned</td></tr>
+<tr><td>Fog node 5</td><td>0.12</td><td>0.11</td><td>Learned, small gap</td></tr>
+</table>
+<p style="margin-top:28px">Made-up values, with a margin of 0.02. The real margin and the number of recent tasks will be tuned on separate runs and fixed before the final experiments.</p>
+</div>
+</div>
+<p class="foot">A small share of tasks is sent to rarely used nodes, so that they are checked too.</p>
+<aside>This is the new part of our method. When a task finishes, we compare what each estimate said with what happened. Here is one example of the score: if an estimate said 0.9 and the task was late, the gap is 0.1, and squared it is 0.01, which is good. If it said 0.1 and the task was late, the squared gap is 0.81, which is bad. In the table, node 3 may have slowed down. The learned estimate is now clearly worse than the formula, so node 3 switches. Node 5 does not switch, because the gap is smaller than the margin. We only see outcomes on the nodes we choose, so a small share of tasks explores the others. Any deadlines missed that way count against our method. The cloud is checked in the same way.</aside>
+</section>

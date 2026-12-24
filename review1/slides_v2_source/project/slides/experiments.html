@@ -1,0 +1,18 @@
+<section id="experiments">
+<h2 style="margin-bottom:32px">Experiment plan</h2>
+<table style="font-size:25px">
+<tr><th style="width:33%">Question</th><th style="width:29%">What we change</th><th style="width:38%">Levels</th></tr>
+<tr style="background:#CFE3E1"><td><b>Does the check help after a change?</b></td><td>Task mix after training</td><td>Same as training, shifted</td></tr>
+<tr style="background:#CFE3E1"><td><b>Which part really helps?</b></td><td>Remove one part at a time</td><td>No check, learned only, formula only, no calibration, no cloud</td></tr>
+<tr><td>Are the two estimates accurate?</td><td>Type of estimate</td><td>Random Forest, two other models, formula</td></tr>
+<tr><td>Does it handle heavy load?</td><td>System load</td><td>50%, 70%, 85%, 95%, 110%</td></tr>
+<tr><td>Does it handle uncertainty?</td><td>Variation in execution time</td><td>0, 0.1, 0.25, 0.5</td></tr>
+<tr><td>Does it handle bursts?</td><td>Arrival pattern</td><td>Steady, moderate, heavy</td></tr>
+<tr><td>Does it survive failures?</td><td>Fog node health</td><td>Normal, one slowed, one down</td></tr>
+<tr><td>Does the network matter?</td><td>Cloud delay and jitter</td><td>20 to 100 ms; jitter to be set</td></tr>
+<tr><td>Does it scale?</td><td>Number of fog nodes</td><td>Five and more, to be set</td></tr>
+<tr><td>Does it hold on real load?</td><td>Source of tasks</td><td>Synthetic, public cloud trace</td></tr>
+</table>
+<p class="foot">Speeds, task sizes and deadlines follow [5]. The 20 ms lower delay follows a measurement study [17].</p>
+<aside>Each row is one question. The two highlighted rows matter most. In the first, the workload changes after training, which is when the check should help. In the second, we remove one part at a time and see whether results get worse. If they do not, that part is not helping and we will say so. The variation in execution time is the coefficient of variation, meaning the standard deviation divided by the mean. The levels marked to be set will be fixed in the updated test plan, before any final experiment. The trace will come from Google, Azure or Alibaba.</aside>
+</section>

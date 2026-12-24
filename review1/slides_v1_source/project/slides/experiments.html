@@ -1,0 +1,15 @@
+<section id="experiments">
+<h2>Experiment plan</h2>
+<table style="font-size:29px">
+<tr><th style="width:30%">Question</th><th style="width:36%">What we change</th><th style="width:34%">Levels</th></tr>
+<tr><td>Is the predictor good?</td><td>Model type</td><td>Random Forest, gradient boosting, logistic regression</td></tr>
+<tr><td>Does it handle heavy load?</td><td>System load</td><td>50%, 70%, 85%, 95%, 110%</td></tr>
+<tr><td>Does it handle uncertainty?</td><td>Variation in execution time</td><td>0, 0.1, 0.25, 0.5</td></tr>
+<tr><td>Does it handle bursts?</td><td>Arrival pattern</td><td>Steady, moderate, heavy</td></tr>
+<tr><td>Does it survive failures?</td><td>Fog node health</td><td>Normal, one slowed, one down</td></tr>
+<tr><td>Does it survive change?</td><td>Task mix after training</td><td>Same as training, shifted</td></tr>
+<tr><td>Does the risk value itself help?</td><td>Remove one part at a time</td><td>No predictor, no calibration, no cloud</td></tr>
+</table>
+<p style="margin-top:28px;font-size:26px;width:1600px">Fog speeds (2000 to 6000 MIPS), task sizes and deadlines follow [5]. Cloud delay will be varied from 20 to 100 ms, because a measurement study found about 20 ms to the nearest cloud over WiFi [17].</p>
+<aside>Each row is one question. The last row matters most: we remove the predictor and see whether the results get worse. If they do not, the predictor is not helping and we will say so. The variation in execution time is the coefficient of variation, meaning the standard deviation divided by the mean. Our settings come from published work so the results can be compared.</aside>
+</section>

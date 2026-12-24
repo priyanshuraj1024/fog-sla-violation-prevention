@@ -1,0 +1,11 @@
+<section id="gaps">
+<h2>Research gap</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div class="box"><h3>Predictions are trusted without a check</h3><p>In [10], [18], [21] and [22] we found no step that replaces a learned estimate once it stops matching real outcomes.</p></div>
+<div class="box"><h3>The value of learning is unclear</h3><p>We found no study that compares a learned miss probability with a formula inside the same scheduling rule.</p></div>
+<div class="box"><h3>Changing workload is rarely tested</h3><p>Only [12], [22] and [23] test it. None measures how reliable the risk on each node stays.</p></div>
+<div class="box"><h3>Evidence is often weak</h3><p>Examples are a single random seed [4], averages without tests [1], [5], [9], [16], and missing results [14], [18].</p></div>
+</div>
+<div style="background:#17263A;border-radius:12px;padding:30px 36px;margin-top:28px"><p style="font-size:32px;line-height:1.4;color:#F8F9F7"><b>Our contribution:</b> a fog scheduler that checks its learned risk against real outcomes on each node while it runs, and switches that node to a simple formula when the learned risk is less reliable.</p></div>
+<aside>We see four gaps. First, schedulers that use a learned estimate keep using it even when it stops matching what happens. Paper 10 does fall back to a simple rule, but only when an action is not allowed, not when the prediction is unreliable. Second, nobody has shown when learning beats a simple formula under the same rule. Third, a change in workload is rarely tested. Fourth, the evidence is often weak. Our claim is limited to the 22 studies we reviewed. Switching between a prediction and a classical method is already studied in scheduling theory, so we claim only its use for deadline risk on each fog node. We will repeat the search before submitting a paper.</aside>
+</section>

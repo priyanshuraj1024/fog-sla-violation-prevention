@@ -1,0 +1,10 @@
+<section id="judging">
+<h2>How we will judge the result</h2>
+<div class="row">
+<div class="box" style="flex:1"><h3>Compared against</h3><ul style="margin-top:16px;font-size:26px"><li>Round Robin, least-loaded, cloud-only</li><li>First come first served, earliest deadline, earliest finish</li><li><b>Formula risk</b> in the same rule, with no machine learning</li><li>Semi-greedy rule [5] and safe rule [13]</li><li>Published methods [20] and [18], rebuilt by us</li><li>Oracle that knows the true times, as an upper reference</li></ul></div>
+<div class="box" style="flex:1"><h3>Measured by</h3><ul style="margin-top:16px;font-size:26px"><li><b>SLA violation rate</b>, the main measure</li><li>Average and 95th percentile response time</li><li>Brier score of each estimate</li><li>Energy, cost and share sent to the cloud</li><li>Time taken per decision</li></ul></div>
+<div class="box" style="flex:1"><h3>Checked with</h3><ul style="margin-top:16px;font-size:26px"><li>30 repeated runs per setting</li><li>The same tasks for every scheduler in a run</li><li>95% confidence intervals</li><li>Wilcoxon test with Holm correction</li><li>Effect size</li></ul></div>
+</div>
+<p class="lead" style="margin-top:44px;width:1600px"><b>Main hypothesis:</b> after the workload changes or a node slows down, our scheduler has a lower violation rate than the same scheduler with the learned estimate always on.</p>
+<aside>We compare with simple rules, strong rules and published methods. The formula baseline is the most important one, because it shows whether machine learning is needed at all. The safe rule is included because it did as well as the more complex methods in paper 13. The oracle is not a real scheduler. It knows the true execution times and shows how much room for improvement is left. Every scheduler gets exactly the same tasks in each run, so the comparison is fair. The Wilcoxon test tells us whether a difference is likely to be real, and Holm correction adjusts for making several comparisons. A fair version of paper 20 depends on getting its full text.</aside>
+</section>

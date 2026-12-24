@@ -1,0 +1,26 @@
+<section id="architecture">
+<h2>Proposed system</h2>
+<div class="node" style="left:128px;top:250px;width:300px;height:220px"><h3>IoT devices</h3><p>Create tasks with a size, deadline and priority</p></div>
+<div class="node" style="left:548px;top:250px;width:340px;height:220px;background:#CFE3E1"><h3>SLA risk predictor</h3><p>Random Forest gives a miss probability for every node</p></div>
+<div class="node" style="left:1008px;top:250px;width:320px;height:220px;background:#CFE3E1"><h3>Risk-aware scheduler</h3><p>Picks a fog node or the cloud</p></div>
+<div style="position:absolute;left:1452px;top:174px;width:340px;height:424px;border:3px solid #A9B7BB;border-radius:16px;box-sizing:border-box"></div>
+<div class="node" style="left:1472px;top:194px;width:300px;height:184px"><h3>Fog layer</h3><p>Five nodes with different speeds</p></div>
+<div class="node" style="left:1472px;top:394px;width:300px;height:184px"><h3>Cloud</h3><p>One fast server with a longer delay</p></div>
+<div class="node" style="left:548px;top:680px;width:340px;height:200px"><h3>System monitor</h3><p>Queue length, CPU use, free memory and link delay</p></div>
+<div class="node" style="left:1008px;top:680px;width:320px;height:200px"><h3>Results and dashboard</h3><p>Missed deadlines, delay, node use</p></div>
+<x-connector x1="428" y1="360" x2="548" y2="360" style="color:#17263A;border-width:3px"></x-connector>
+<x-connector x1="888" y1="360" x2="1008" y2="360" style="color:#17263A;border-width:3px"></x-connector>
+<x-connector x1="1328" y1="310" x2="1452" y2="310" style="color:#17263A;border-width:3px"></x-connector>
+<x-connector x1="1328" y1="440" x2="1452" y2="440" style="color:#17263A;border-width:3px"></x-connector>
+<x-connector x1="718" y1="680" x2="718" y2="470" style="color:#0F6464;border-width:3px"></x-connector>
+<x-connector x1="1560" y1="598" x2="1560" y2="760" head="none" style="color:#17263A;border-width:3px"></x-connector>
+<x-connector x1="1560" y1="760" x2="1328" y2="760" style="color:#17263A;border-width:3px"></x-connector>
+<x-connector x1="1700" y1="598" x2="1700" y2="930" head="none" style="color:#0F6464;border-width:3px"></x-connector>
+<x-connector x1="1700" y1="930" x2="718" y2="930" head="none" style="color:#0F6464;border-width:3px"></x-connector>
+<x-connector x1="718" y1="930" x2="718" y2="880" style="color:#0F6464;border-width:3px"></x-connector>
+<p style="position:absolute;left:1360px;top:886px;width:320px;margin:0;font-size:24px;line-height:32px">Queue and node readings</p>
+<p style="position:absolute;left:738px;top:544px;width:270px;margin:0;font-size:24px;line-height:32px">Current state of every node</p>
+<p style="position:absolute;left:1360px;top:716px;width:190px;margin:0;font-size:24px;line-height:32px">Finished tasks</p>
+<p class="foot">Built in Python: SimPy, scikit-learn, Pandas, Matplotlib and Streamlit. No hardware needed.</p>
+<aside>A task arrives from an IoT device. The monitor reports the current state of every node. The predictor estimates the chance of missing the deadline on each fog node and on the cloud. The scheduler picks where to run it. The result is logged and shown on the dashboard. The two darker boxes are our contribution. The rest is the simulation around them.</aside>
+</section>

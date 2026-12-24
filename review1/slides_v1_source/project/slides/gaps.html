@@ -1,0 +1,11 @@
+<section id="gaps">
+<h2>Research gap</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div class="box"><h3>Execution time is treated as certain</h3><p>Fog schedulers such as [1], [5], [9] and [11] trust one fixed estimate, so a risky node can look safe.</p></div>
+<div class="box"><h3>Prediction and scheduling are separate</h3><p>SLA predictors [3], [6], [7] never choose a node, so their effect on deadlines is unknown.</p></div>
+<div class="box"><h3>The value of the risk estimate is hidden</h3><p>In [10], [14] and [15] risk sits inside a DRL agent. We found no calibration check in any of them.</p></div>
+<div class="box"><h3>Evidence is often weak</h3><p>Of the 15 primary studies, we found named significance tests in only two: [10] and [13]. One study uses a single random seed [4].</p></div>
+</div>
+<div style="background:#17263A;border-radius:12px;padding:32px 36px;margin-top:32px"><p style="font-size:32px;line-height:1.4;color:#F8F9F7"><b>Our contribution:</b> a lightweight scheduler driven by a learned, calibrated miss probability for each task and node, with a test of how much that probability really helps.</p></div>
+<aside>We see four gaps. First, most fog schedulers trust one fixed time estimate. Second, papers that predict violations do not use the prediction to place tasks. Third, where risk is used, it is buried inside a large learning agent and its quality is not checked. Fourth, many papers report only averages. Calibrated means that when the model says 30 percent risk, about 30 percent of such tasks really are late. Our claim is limited to the 16 studies we reviewed. We will repeat the search before writing any paper.</aside>
+</section>

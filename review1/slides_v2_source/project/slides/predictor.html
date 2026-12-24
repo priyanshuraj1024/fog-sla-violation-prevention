@@ -1,0 +1,17 @@
+<section id="predictor">
+<h2>How the two risk estimates work</h2>
+<div class="row" style="align-items:stretch">
+<div class="box" style="flex:1.45"><h3>Inputs at decision time</h3><ul style="margin-top:16px;font-size:26px"><li>Task size and data size</li><li>Time left to deadline</li><li>Priority</li><li>Node speed and memory</li><li>Queue and CPU use</li><li>Link delay</li></ul></div>
+<x-connector style="width:56px;align-self:center;color:#17263A;border-width:3px"></x-connector>
+<div class="box" style="flex:1;background:#CFE3E1"><h3>Random Forest</h3><p style="font-size:26px;margin-top:16px">Many decision trees vote on whether the task will be late.</p><p style="font-size:26px;margin-top:16px">Compared with gradient boosting and logistic regression.</p></div>
+<x-connector style="width:56px;align-self:center;color:#17263A;border-width:3px"></x-connector>
+<div class="box" style="flex:1;background:#CFE3E1"><h3>Calibration</h3><p style="font-size:26px;margin-top:16px">Corrects the scores so that “30% risk” means about 30 in 100 such tasks are late.</p></div>
+<x-connector style="width:56px;align-self:center;color:#17263A;border-width:3px"></x-connector>
+<div class="box" style="flex:1"><h3>Learned estimate</h3><p style="font-size:26px;margin-top:16px">Probability that this task misses its deadline on this node.</p></div>
+</div>
+<div style="display:flex;gap:64px;margin-top:48px">
+<div style="flex:1"><h3>The simple formula</h3><p style="margin-top:14px;font-size:26px">Adds up queue, run and link time, compares the total with the deadline, and turns the time left over into a miss probability. It needs no training.</p></div>
+<div style="flex:1.2"><h3>Keeping the comparison honest</h3><ul style="margin-top:14px;font-size:26px"><li>Training tasks go to random nodes, so the model sees good and bad choices.</li><li>Training and testing use separate simulation runs.</li><li>Neither estimate sees anything measured after the decision.</li></ul></div>
+</div>
+<aside>The top row is the learned estimate. The model only sees what a real scheduler would know at that moment. We start with Random Forest because it is fast, works well on tables of numbers, and did well in the papers we reviewed. Its raw scores are not always true probabilities, so we add a calibration step. The second estimate is a formula. It works out when the task should finish and how much time is left, then converts that into a probability using a fixed assumption about how much execution times vary. We do not tell the formula the true variation used in a test, because that would make it unfairly strong.</aside>
+</section>
