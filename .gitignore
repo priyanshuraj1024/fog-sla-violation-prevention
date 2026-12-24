@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Publishers' papers and raw traces
+*.pdf
+fogg/
+data/raw/
+*.rar
+
+# Trained models and run checkpoints
+*.pkl
+*.joblib
+checkpoints/
+
+# System and Office temporary files
+.DS_Store
+Thumbs.db
+~$*
