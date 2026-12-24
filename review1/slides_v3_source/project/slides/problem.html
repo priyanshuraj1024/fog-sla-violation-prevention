@@ -1,0 +1,26 @@
+<section id="problem">
+<h2>A fast node can still miss the deadline</h2>
+<p class="lead" style="width:1560px">A fog node sits near the IoT device, so it answers quickly, but its capacity is small. A task that finishes after its deadline is an SLA violation.</p>
+<div style="position:relative;width:1664px;height:470px;margin-top:40px">
+<p style="position:absolute;left:0;top:0;width:1200px;font-size:24px;margin:0">One 300 MI task with a 250 ms deadline, on three possible nodes</p>
+<div style="position:absolute;left:320px;top:72px;width:1000px;height:300px;background:#E6ECEB"></div>
+<p style="position:absolute;left:0;top:78px;width:300px;margin:0;line-height:36px"><b>Node A</b><br>6000 MIPS</p>
+<p style="position:absolute;left:0;top:180px;width:300px;margin:0;line-height:36px"><b>Node B</b><br>3000 MIPS</p>
+<p style="position:absolute;left:0;top:282px;width:300px;margin:0;line-height:36px"><b>Node C</b><br>2000 MIPS</p>
+<div style="position:absolute;left:320px;top:84px;width:1208px;height:60px;background:#B34A12"></div>
+<div style="position:absolute;left:320px;top:186px;width:608px;height:60px;background:#0F6464"></div>
+<div style="position:absolute;left:928px;top:186px;width:240px;height:60px;background:#9CC7C4"></div>
+<div style="position:absolute;left:320px;top:288px;width:808px;height:60px;background:#0F6464"></div>
+<div style="position:absolute;left:1128px;top:288px;width:320px;height:60px;background:#E3A585"></div>
+<p style="position:absolute;left:344px;top:96px;width:900px;margin:0;font-size:26px;line-height:36px;color:#F8F9F7">302 ms: long queue, already late</p>
+<p style="position:absolute;left:344px;top:198px;width:570px;margin:0;font-size:26px;line-height:36px;color:#F8F9F7">152 ms estimated</p>
+<p style="position:absolute;left:940px;top:198px;width:224px;margin:0;font-size:26px;line-height:36px;color:#17263A">212 ms if slow</p>
+<p style="position:absolute;left:344px;top:300px;width:700px;margin:0;font-size:26px;line-height:36px;color:#F8F9F7">202 ms estimated, looks safe</p>
+<p style="position:absolute;left:1460px;top:300px;width:204px;white-space:nowrap;margin:0;font-size:26px;line-height:36px;color:#17263A">282 ms if slow</p>
+<x-connector x1="1320" y1="60" x2="1320" y2="384" head="none" style="color:#17263A;border-width:4px"></x-connector>
+<p style="position:absolute;left:1170px;top:392px;width:300px;margin:0;font-size:26px;line-height:34px;text-align:center;color:#17263A"><b>250 ms deadline</b></p>
+<p style="position:absolute;left:0;top:432px;width:1100px;margin:0;font-size:24px;line-height:34px">“If slow” means queued work and the task both take 40% longer than estimated.</p>
+</div>
+<p class="foot">Worked example, using the speed, size and deadline ranges in [5].</p>
+<aside>Take one small task that must finish in 250 milliseconds. Node A is the fastest, but it has a long queue, so the task finishes at 302 milliseconds and is late. Node C looks safe at 202 milliseconds. But if work runs 40 percent slower than the estimate, C finishes at 282 and is late, while B still makes it at 212. So a single estimate is not enough. We want to know how likely each node is to miss the deadline. The arithmetic: transfer is 2 milliseconds. Queued work is 1500 MI on A, 150 MI on B and 100 MI on C. Time equals work divided by speed.</aside>
+</section>

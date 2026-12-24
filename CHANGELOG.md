@@ -14,12 +14,14 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step2-test-methods/Test_Methodology_Survey | v2 | 2026-12-23 | v1 |
 | step2-test-methods/Test_Plan | v2 (approved 2026-12-23) | 2026-12-23 | v1 |
 | step2-test-methods/feasibility_check | v1 (planning only) | 2026-12-23 | - |
-| step3-proposal/Project_Proposal | v3 | 2026-12-23 | v1, v2 |
-| step3-proposal/Faculty_Brief | v3 | 2026-12-23 | v1, v2 |
-| Review 1 slides (online) | v2 | 2026-12-23 | v1 |
-| Review 1 questions and answers (online) | v2 | 2026-12-23 | v1 |
+| step3-proposal/Project_Proposal | v4 | 2026-12-24 | v1, v2, v3 |
+| step3-proposal/Faculty_Brief | v4 | 2026-12-24 | v1, v2, v3 |
+| Review 1 slides (online) | v3 | 2026-12-24 | v1, v2 |
+| Review 1 questions and answers (online) | v3 | 2026-12-24 | v1, v2 |
 
 ## 2026-12-24
+- Proposal v4 and faculty brief v4 now match test plan v2: hypotheses, limits on cloud use, baseline details, the go or no-go test and reference [25].
+- Review 1 slides v3 and question sheet v3 carry the same changes. The wording on the run-time check stays cautious because the early test has no result yet.
 - Created this repository with the work from steps 1 to 3.
 
 ## 2026-12-23
