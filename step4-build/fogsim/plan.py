@@ -17,15 +17,13 @@ SIMPLE = ("fcfs", "edf", "roundrobin", "leastloaded", "greedy", "cloudonly", "ps
 PUBLISHED = ("twostage", "uctas")
 SECONDARY = ("check", "recal", "average")
 VARIANTS = ("learnedraw", "learnednofinish", "learnedboth")
+SMALL_FORESTS = ("learned_n100", "learned_n300", "learned_n1000", "learned_n10000")
 CHANGES = CONDITIONS[1:]
 DRAWS = range(5)
 REHEARSAL_SEEDS = (500, 505)  # days 1-7
 
 
 def threshold_name(kind, rule, method, training="nominal"):
-    """Small forests of E14 use the threshold of the full forest."""
-    if method.startswith("learned_n"):
-        method = "learned"
     return "|".join((kind, rule, method if training == "nominal" else f"{method} {training}"))
 
 
@@ -82,8 +80,7 @@ def experiments(thresholds, seeds=TEST_SEEDS, extra=EXTRA_SEEDS, draws=DRAWS):
         "E11": sweep("fog_nodes", (5, 10, 20, 40), trace, c0, nine),
         "E12b": sweep("load", (0.7, 0.9), trace, c0, SIX + SIMPLE + PUBLISHED + ("perfect",) + SECONDARY),
         "E13": sweep("cap", ("0.05", "0.1", "0.2", "none"), trace, c0, nine),
-        "E14": one(runs(trace, c0, ("learned_n100", "learned_n300", "learned_n1000",
-                                    "learned_n10000", "learned", "formula", "formulacal"))),
+        "E14": one(runs(trace, c0, SMALL_FORESTS + ("learned", "formula", "formulacal"))),
         "E15": [("rule A", runs(trace, CONDITIONS, SIX)), ("rule B", runs(trace, CONDITIONS, SIX, rule="B")),
                 ("reference", runs(trace, CONDITIONS, ("greedy", "uctas")))],
     }

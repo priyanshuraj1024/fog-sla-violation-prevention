@@ -6,8 +6,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fogsim.experiment import TRACE_FILE, load_trace  # noqa: E402
-from fogsim.plan import (REHEARSAL_SEEDS, SIX, THREE, VARIANTS, all_runs,  # noqa: E402
-                         experiments)
+from fogsim.plan import (REHEARSAL_SEEDS, SIX, SMALL_FORESTS, THREE, VARIANTS,  # noqa: E402
+                         all_runs, experiments)
 from fogsim.policies import finish_rule  # noqa: E402
 from fogsim.statistics import compare, holm, label  # noqa: E402
 from fogsim.trace import EXTRA_SEEDS, TEST_SEEDS  # noqa: E402
@@ -43,7 +43,7 @@ def test_identical_methods_give_a_zero_lead():
 
 
 def fake_thresholds():
-    methods = [*SIX, "check", "recal", "average", *VARIANTS, "learned varied"]
+    methods = [*SIX, "check", "recal", "average", *VARIANTS, *SMALL_FORESTS, "learned varied"]
     own = {f"tracelog|{r}|{m}": 0.01 for r in "AB" for m in methods}
     own |= {f"synthetic|{r}|{m}": 0.05 for r in "AB" for m in THREE}
     return dict(own=own, stronger_formula="formulaplain")

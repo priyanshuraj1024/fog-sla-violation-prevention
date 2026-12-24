@@ -1,0 +1,67 @@
+Deadline misses, % (lower is better), and the chosen threshold
+theta                         0.0  0.002  0.005   0.01   0.02   0.05    0.1    0.2    0.3    0.5    0.7   best
+name                                                                                                          
+synthetic|A|formula          6.86   4.29   3.65   2.94   2.14   1.68   2.18   3.52   4.72   7.12   9.47  0.050
+synthetic|A|formulacal       4.54   4.00   3.53   2.65   1.82   1.72   2.06   2.62   3.49   5.97   8.58  0.050
+synthetic|A|learned          4.71   3.91   3.53   3.53   1.55   1.62   2.16   3.01   3.78   5.86   8.24  0.020
+synthetic|B|formula          6.86   5.23   5.11   5.00   4.86   4.77   4.80   4.84   4.82   4.78   4.76  0.700
+synthetic|B|formulacal       5.32   5.21   5.11   4.96   4.86   4.77   4.78   4.80   4.81   4.78   4.77  0.050
+synthetic|B|learned          5.41   5.04   4.88   4.88   4.69   4.62   4.62   4.65   4.68   4.72   4.75  0.100
+tracelog|A|average          19.56  19.64  19.76  20.40  20.37  19.81  20.34  21.07  21.72  23.16  24.89  0.000
+tracelog|A|check            19.25  19.21  18.50  18.33  18.35  19.72  20.93  21.35  21.68  22.51  24.34  0.010
+tracelog|A|formula          19.45  20.64  20.65  20.88  21.02  20.80  20.73  21.24  22.08  23.70  25.38  0.000
+tracelog|A|formulacal       18.72  18.72  18.72  18.92  20.46  20.81  21.10  21.54  22.11  23.01  24.70  0.000
+tracelog|A|formulacalplain  19.62  19.62  19.53  19.44  19.33  19.59  20.53  21.86  22.18  23.47  25.67  0.020
+tracelog|A|formulaplain     20.21  19.92  19.78  19.43  19.56  19.69  19.70  21.62  23.07  26.48  29.16  0.010
+tracelog|A|learned          19.48  19.48  18.61  18.42  18.73  20.06  21.06  21.53  22.01  23.02  24.61  0.010
+tracelog|A|learned varied   18.90  18.90  18.86  18.72  19.52  20.09  20.75  21.61  22.43  22.79  24.49  0.010
+tracelog|A|learned_n100     22.01  22.01  22.01  22.04  22.04  22.06  22.15  22.60  22.79  24.99  27.42  0.002
+tracelog|A|learned_n1000    20.12  20.18  20.16  20.15  20.08  20.67  21.39  22.28  22.32  23.47  24.03  0.020
+tracelog|A|learned_n10000   19.45  19.45  19.78  19.18  19.50  20.38  20.88  21.65  22.47  23.65  24.96  0.010
+tracelog|A|learned_n300     19.59  19.59  19.64  19.65  19.66  21.20  21.42  21.59  22.61  23.35  25.68  0.000
+tracelog|A|learnedboth      19.27  19.27  18.98  18.44  18.79  20.09  20.87  21.43  21.93  23.03  24.07  0.010
+tracelog|A|learnednofinish  19.57  19.57  19.24  18.57  19.25  19.48  20.08  21.31  21.55  22.74  24.49  0.010
+tracelog|A|learnedplain     19.54  19.54  19.15  18.65  19.05  20.40  21.05  21.83  22.14  23.60  24.87  0.010
+tracelog|A|learnedraw       19.51  18.53  18.59  18.52  18.92  19.60  20.57  21.27  21.53  22.51  23.59  0.010
+tracelog|A|recal            19.09  18.87  18.75  18.96  19.32  19.57  20.22  20.86  21.28  22.11  23.68  0.005
+tracelog|B|formula          19.60  19.40  19.28  19.35  19.25  18.53  18.26  18.27  18.27  18.29  18.29  0.100
+tracelog|B|formulacal       19.00  19.00  19.00  18.96  18.76  18.34  18.34  18.33  18.32  18.35  18.33  0.300
+tracelog|B|formulacalplain  19.70  19.70  19.17  18.86  18.61  18.57  18.55  18.53  18.48  18.49  18.49  0.300
+tracelog|B|formulaplain     20.34  20.16  20.03  19.29  18.97  18.61  18.56  18.55  18.51  18.50  18.50  0.500
+tracelog|B|learned          19.45  19.45  18.73  18.72  18.25  17.87  17.81  17.77  17.88  18.33  18.39  0.200
+tracelog|B|learnedplain     19.02  19.02  18.68  18.46  18.11  18.16  18.36  18.37  18.38  18.48  18.50  0.020
+
+Share sent to the cloud at the chosen threshold, %
+synthetic|A|formula           17.1
+synthetic|A|formulacal        16.7
+synthetic|A|learned           18.7
+synthetic|B|formula           20.0
+synthetic|B|formulacal        20.0
+synthetic|B|learned           20.0
+tracelog|A|average            19.9
+tracelog|A|check              17.1
+tracelog|A|formula            20.0
+tracelog|A|formulacal         18.1
+tracelog|A|formulacalplain    17.3
+tracelog|A|formulaplain       19.8
+tracelog|A|learned            17.0
+tracelog|A|learned varied     15.7
+tracelog|A|learned_n100        9.2
+tracelog|A|learned_n1000      14.4
+tracelog|A|learned_n10000     17.4
+tracelog|A|learned_n300       13.2
+tracelog|A|learnedboth        16.2
+tracelog|A|learnednofinish    16.3
+tracelog|A|learnedplain       16.2
+tracelog|A|learnedraw         14.6
+tracelog|A|recal              19.3
+tracelog|B|formula            17.3
+tracelog|B|formulacal         17.2
+tracelog|B|formulacalplain    16.7
+tracelog|B|formulaplain       16.7
+tracelog|B|learned            17.2
+tracelog|B|learnedplain       17.0
+
+Stronger uncalibrated formula on the trace, rule A: plain (19.43 plain, 19.45 log-normal fit)
+Lead of learnedplain over formulaplain at own thresholds, 26 blocks, three draws averaged: mean 0.78, SD 3.10 points
+Lead of learned over formula at own thresholds, 26 blocks, three draws averaged: mean 1.02, SD 2.38 points

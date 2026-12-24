@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd  # noqa: E402
 
 from fogsim.experiment import ROOT, RunSpec, run_batch  # noqa: E402
-from fogsim.plan import SECONDARY, SIX, THREE, THRESHOLD_FILE, VARIANTS, threshold_name  # noqa: E402
+from fogsim.plan import (SECONDARY, SIX, SMALL_FORESTS, THREE, THRESHOLD_FILE,  # noqa: E402
+                         VARIANTS, threshold_name)
 from fogsim.trace import TUNING_SEEDS  # noqa: E402
 
 GRID = (0.0, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7)
@@ -33,6 +34,7 @@ def specs():
         add("synthetic", rule, THREE, (0,))
     add("tracelog", "A", SECONDARY + VARIANTS, range(3))
     add("tracelog", "A", ("learned",), range(3), "varied")
+    add("tracelog", "A", SMALL_FORESTS, range(3))
     return out
 
 
