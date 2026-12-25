@@ -21,9 +21,12 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step4-build/docs/Gate_Results | v1, with Gate_Addendum v1 | 2026-12-24 | - |
 | step4-build/docs/Experiment_Results | v2 | 2026-12-25 | v1 |
 | step6-guide/Team_Guide | v1 | 2026-12-25 | - |
-| step7-paper/Paper | v1 | 2026-12-25 | - |
+| step4-build/docs/Extra_Variance_Results | v1 (exploratory) | 2026-12-25 | - |
+| step7-paper/Paper | v2 | 2026-12-25 | v1 |
 
 ## 2026-12-25
+- Extra experiment E16, exploratory: a forest that also receives the variance of the waiting work (8,340 test runs). Its lead with no change is 0.48 points, and it still has no clear lead over the calibrated plain formula. The main results are unchanged.
+- Paper v2 (8 pages) adds E16, says how the 35 trace functions were chosen, and treats H1 as open.
 - Step 7: first full draft of the conference paper (step7-paper/v1), 7 pages in the IEEE two-column template including references. The numbers in the text are compared with the result files by a script. Authors, guide and college are still open.
 - Final experiments complete: 38,868 runs on frozen code and settings, none missing or repeated.
 - Results: with no change, the lead of learning over the plain formula is not supported (0.27 points, interval includes zero). Tuning each method's threshold removes 1.36 of the 1.63 points seen at a shared 0.5. After a change, a lead is supported in four of eight cases (0.5 to 1.2 points). Against the calibrated plain formula there is no clear lead.
