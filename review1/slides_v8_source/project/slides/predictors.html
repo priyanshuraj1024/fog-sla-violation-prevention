@@ -1,0 +1,10 @@
+<section id="predictors">
+<h2>Three predictors that do not schedule</h2>
+<div class="row">
+<div class="box" style="flex:1"><h3>Zeng et al., 2021 [3]</h3><p class="num" style="margin-top:24px">83.6%</p><p>best F2 score, using Random Forest with oversampling</p><p style="margin-top:24px">11,897 jobs from an Alibaba cloud trace. Some inputs, such as actual CPU use, are known only after the job runs.</p></div>
+<div class="box" style="flex:1"><h3>Maroudis et al., 2024 [6]</h3><p class="num" style="margin-top:24px">+18.1%</p><p>better recall on high-risk connections than Random Forest alone</p><p style="margin-top:24px">Combines Random Forest with graph neural networks. Random Forest was the strongest single model.</p></div>
+<div class="box" style="flex:1"><h3>Pujiyanta et al., 2025 [7]</h3><p class="num" style="margin-top:24px">0.999</p><p>reported score, which is hard to trust</p><p style="margin-top:24px">Synthetic samples were added before cross-validation, so test data can leak into training.</p></div>
+</div>
+<p class="lead" style="margin-top:48px;width:1560px">All three work on cloud data, and none uses the prediction to choose a node. They do support Random Forest as a sensible first model.</p>
+<aside>These three papers predict SLA violations but do not schedule anything with the prediction. Other work does, and it is on the next slide. Zeng is the strongest methodologically. F2 is a score that cares more about catching violations than avoiding false alarms. Maroudis found Random Forest to be the best single model, which is why we start with it. Pujiyanta is a warning for us: near-perfect scores appeared because of how the data was balanced. We will only use information available at decision time, and any balancing will happen inside the training folds.</aside>
+</section>

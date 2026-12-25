@@ -30,16 +30,16 @@ flowchart LR
 3. The formula is fitted in two ways: with the plain average and spread of past durations, and with a log-normal fit.
 4. A secondary experiment adds a run-time check that scores both estimates on each node and switches to the more reliable one. It gave no reliable benefit.
 
-Predicting a violation before placement is not new, and neither is comparing learning with a heuristic. The contribution is limited to a controlled comparison of a learned and a formula-based miss probability inside one fog scheduling rule. 
+Predicting a violation before placement is not new, and neither is comparing learning with a heuristic. The contribution is limited to a controlled comparison of a learned and a formula-based miss probability inside one fog scheduling rule.
 
 ## Main results
 
 Final tests: 38,868 simulated runs, with 78 unused blocks of the Azure Functions trace for the hypotheses. A lead is the drop in missed deadlines, in percentage points, when the learned estimate replaces the plain formula.
 
 - With no change during the run, the lead of learning is not supported (0.27 points, 95% interval -0.12 to 0.64).
-- With a shared risk threshold of 0.5, the lead was 1.63 points. Tuning each method's own threshold removed 1.36 of them.
-- After a change, learning led in four of eight cases, by 0.5 to 1.2 points.
-- Against the plain formula with calibration, learning had no clear lead.
+- With a shared risk threshold of 0.5, the lead was 1.63 points. Tuning each method's own threshold removed 1.36 of them. Over the log-normal formula the lead was small from the start and did not change (0.34 and 0.35 points).
+- After a change, learning led in four of eight cases, by 0.5 to 1.2 points. The smallest of these leads (0.48) is below the 0.5 points set in advance as relevant.
+- Against the plain formula with calibration, learning had no clear lead. Calibration, and not the forest, explains the lead over that formula.
 - Greedy scheduling did at least as well as the risk-based rule on the trace, so this project does not claim the best scheduler.
 
 Everything is simulated. Details are in Section 7.1 of the proposal.
@@ -53,7 +53,7 @@ Everything is simulated. Details are in Section 7.1 of the proposal.
 | Conditions | Load, noise, bursts, network delay and jitter, node slowdown and failure, workload shift, number of nodes, energy and cost |
 | Statistics | 78 trace blocks for the hypotheses and 30 paired seeds elsewhere, 95% confidence intervals, Wilcoxon tests with Holm correction, effect sizes |
 
-The design and the fixed hypotheses are in [Test_Plan_v4.docx](step2-test-methods/Test_Plan_v4.docx) and its [Addendum 1](step2-test-methods/Test_Plan_v4_Addendum_1.docx). The research questions are in [Project_Proposal_v8.docx](step3-proposal/Project_Proposal_v8.docx).
+The design and the fixed hypotheses are in [Test_Plan_v4.docx](step2-test-methods/Test_Plan_v4.docx) and its [Addendum 1](step2-test-methods/Test_Plan_v4_Addendum_1.docx). The research questions are in [Project_Proposal_v9.docx](step3-proposal/Project_Proposal_v9.docx).
 
 ## Repository layout
 

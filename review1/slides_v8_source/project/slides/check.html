@@ -1,0 +1,30 @@
+<section id="check">
+<h2>Result 1: tuning shrinks the lead over the plain formula</h2>
+<div style="display:flex;gap:80px">
+<div style="width:800px">
+<h3>Lead of the learned risk over the plain formula</h3>
+<p style="margin-top:12px">Missed deadlines avoided, in percentage points (higher is better for learning). Nothing changes during the run.</p>
+<div style="position:relative;width:800px;height:270px;margin-top:32px">
+<p style="position:absolute;left:0;top:0px;width:800px;margin:0;line-height:40px;color:#17263A">Both use the same risk limit, 0.5</p>
+<div style="position:absolute;left:0;top:48px;width:400px;height:64px;background:#0F6464"></div>
+<p style="position:absolute;left:424px;top:60px;width:376px;margin:0;line-height:40px;color:#17263A"><b>1.63</b>, interval 1.13 to 2.19</p>
+<p style="position:absolute;left:0;top:152px;width:800px;margin:0;line-height:40px;color:#17263A">Each uses its own tuned limit</p>
+<div style="position:absolute;left:0;top:200px;width:66px;height:64px;background:#B34A12"></div>
+<p style="position:absolute;left:90px;top:212px;width:700px;margin:0;line-height:40px;color:#17263A"><b>0.27</b>, interval -0.12 to 0.64</p>
+</div>
+<p style="margin-top:20px">Tuning removed 1.36 points, and this drop is significant. Against the log-normal formula, the lead is small either way: 0.34, then 0.35.</p>
+</div>
+<div style="width:784px">
+<h3>Missed deadlines, real trace and synthetic load</h3>
+<table style="width:784px;margin-top:24px;font-size:26px">
+<tr><th style="width:52%">Method</th><th style="width:24%">Azure trace</th><th style="width:24%">Synthetic</th></tr>
+<tr><td>Learned risk</td><td>29.6%</td><td>1.5%</td></tr>
+<tr><td>Earliest finish (greedy)</td><td>27.6%</td><td>4.5%</td></tr>
+<tr><td>UCTAS [18], rebuilt by us</td><td>27.5%</td><td>4.4%</td></tr>
+</table>
+<p style="margin-top:24px">Lower is better. On the trace, the rank test finds no difference between the three (p about 0.45). We do not claim the best scheduler.</p>
+</div>
+</div>
+<p class="foot">70% load, at most 20% of tasks sent to the cloud. Left: 78 blocks of the Azure trace [25]. Right: 30 runs. Intervals are 95%.</p>
+<aside>This is our clearest finding. When both estimates use a common risk limit of 0.5, learning avoids 1.6 more misses in every 100 tasks. That looks like a clear win. When each side gets its own tuned limit, the lead falls to about 0.3 and the interval includes zero. So most of the lead over the plain formula came from an untuned setting. This does not hold for the log-normal formula. There the lead is about 0.35 points with or without tuning, which is below the 0.5 we set as the smallest lead that matters. On the right, we compare with other schedulers. On the real trace, a greedy rule and the published UCTAS method had about two points fewer misses on average. The gap comes from a few blocks, and the rank test finds no difference. On synthetic load, the risk methods win clearly. Our claim is about what learning adds, not about the best scheduler. UCTAS is our own version, because the paper leaves one term undefined.</aside>
+</section>
