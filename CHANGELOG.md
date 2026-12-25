@@ -19,6 +19,12 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | Review 1 slides (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
 | Review 1 questions and answers (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
 | step4-build/docs/Gate_Results | v1, with Gate_Addendum v1 | 2026-12-24 | - |
+| step4-build/docs/Experiment_Results | v1 | 2026-12-25 | - |
+
+## 2026-12-25
+- Final experiments complete: 38,868 runs on frozen code and settings, none missing or repeated.
+- Results: with no change, the lead of learning over the plain formula is not supported (0.27 points, interval includes zero). Tuning each method's threshold removes 1.36 of the 1.63 points seen at a shared 0.5. After a change, a lead is supported in four of eight cases (0.5 to 1.2 points). Against the calibrated plain formula there is no clear lead.
+- Added step4-build/docs/Experiment_Results_v1 with figures, tables and limits.
 
 ## 2026-12-24
 - Proposal v4 and faculty brief v4 now match test plan v2: hypotheses, limits on cloud use, baseline details, the go or no-go test and reference [25].
