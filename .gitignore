@@ -12,6 +12,7 @@ venv/
 
 # Publishers' papers and raw traces
 *.pdf
+!step7-paper/**/*.pdf
 fogg/
 data/raw/
 *.rar

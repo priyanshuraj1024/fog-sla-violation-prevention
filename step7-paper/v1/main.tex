@@ -1,0 +1,365 @@
+% Draft v1, 25 December 2026. Target: FiCloud 2027 (full paper, at most 8 pages, IEEE two-column).
+% Build: latexmk -pdf main.tex        Figures and tables: python make_figures.py
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,textcomp,xcolor,url,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage[hidelinks]{hyperref}
+\hyphenation{sched-u-ler sched-u-lers work-load dead-line}
+
+\begin{document}
+
+\title{When Does Machine Learning Beat a Formula?\\ Deadline Risk in Fog Scheduling}
+
+% TODO: replace with the real names, department, college, city and e-mail addresses.
+\author{\IEEEauthorblockN{[First Author], [Second Author], [Third Author], [Faculty Guide]}
+\IEEEauthorblockA{\textit{[Department], [College]} \\
+{}[City], [Country] \\
+{}[author e-mail addresses]}}
+
+\maketitle
+
+\begin{abstract}
+Fog schedulers increasingly use machine learning to predict whether a task will miss its deadline before choosing where to run it. Whether the learning itself is needed is rarely tested, because the learned prediction is seldom compared with a simple formula inside the same scheduler. We make that comparison. A calibrated Random Forest and a log-normal formula each estimate the probability that a task misses its deadline on every fog node and on the cloud, and both drive one dispatch rule. The formula is fitted in two ways and is also tested with the calibration step that the forest receives. Hypotheses, code and settings were frozen before the test data were used. The study covers 38,868 simulated runs, and the main tests use 78 blocks of the Azure Functions trace. With one shared risk threshold of 0.5, learning missed 1.63 percentage points fewer deadlines than the plain formula. Tuning the threshold of each method removed 1.36 of these points, and the remaining lead was not supported (0.27 points, 95\% interval $-$0.12 to 0.64). After a change in the system, learning led in four of eight cases, by 0.5 to 1.2 points. Calibrating the plain formula left no clear lead for learning in any condition. With no change, a second dispatch rule improved every risk method by more than the choice of risk estimate did. We conclude that learned risk should be judged against a formula that is tuned and calibrated with the same care.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fog computing, task scheduling, deadline miss, service level agreement, machine learning, probability calibration, baseline evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Fog computing places small servers near Internet of Things (IoT) devices so that delay-sensitive tasks need not travel to a distant cloud \cite{bonomi2012}. The servers are few, unequal and easily overloaded, so tasks can still finish too late. A task that finishes after its deadline violates the service level agreement (SLA). A scheduler that knows the risk of a miss before it places a task can choose a safer node.
+
+Many recent schedulers obtain this knowledge from machine learning. They predict task success \cite{sonmez2021}, service time \cite{peixoto2023}, latency with an upper bound \cite{vinitha2026}, or a risk score inside a reinforcement learning agent \cite{ahmed2026}. A scheduler can also compute the risk directly. If it knows the mean and the variation of past durations, the waiting work on a node and the time left, a short formula gives the probability of a miss. The formula needs no training and is easy to explain.
+
+It is therefore fair to ask what the learned model adds. Published evaluations seldom answer this. They usually compare a complete learned scheduler with a complete simpler scheduler, so the prediction, the dispatch rule and the tuning all change at once. In other fields, a careful look at the baselines has removed much of the reported progress of learned methods \cite{dacrema2019}.
+
+This paper isolates the prediction. A learned and a formula-based probability of missing the deadline are placed in the same dispatch rule, on the same task streams, with the same tuning procedure. We then ask when the learned risk prevents more misses. The contributions are:
+
+\begin{itemize}
+\item A controlled comparison of learned and formula-based deadline risk for each fog node and the cloud, with two fits of the formula, with and without calibration, before and after eight kinds of change.
+\item Evidence that the setup of the comparison decides much of its outcome. Tuning the threshold removed 1.36 of the 1.63 points by which learning led the plain formula, and calibration left no clear lead over that formula.
+\item An account of where learning helped, where the formula was better, and where neither mattered as much as the dispatch rule. All outcomes are reported, including those against the learned risk and against our own scheduler.
+\item Public code, settings, freeze record and results of all runs.
+\end{itemize}
+
+We do not claim a better scheduler. On the trace, a greedy rule that ignores risk did at least as well as our main rule, and Section~\ref{sec:rules} reports this in full.
+
+\section{Related Work}
+
+\textbf{Scheduling without prediction.} Surveys list many heuristic and metaheuristic fog schedulers \cite{hosseinzadeh2023}. Semi-greedy placement \cite{azizi2022}, genetic algorithms \cite{abohamama2022} and swarm-based provisioning \cite{hashemifar2023} report large gains, but they treat execution times as known.
+
+\textbf{Predicting violations.} Random Forests are among the strongest models for predicting SLA violations in cloud data \cite{zeng2021,maroudis2024}. These studies stop at the prediction and do not use it to place tasks.
+
+\textbf{Prediction inside the scheduler.} Sonmez et al. \cite{sonmez2021} train a success classifier and a service-time model for each target. Peixoto and Azim \cite{peixoto2023} use one Random Forest for service time and its variance. UCTAS \cite{vinitha2026} predicts latency on each edge node, adds a conformal upper bound and drops nodes whose bound exceeds the deadline. Others forecast node load \cite{pakmehr2026}, learn a surrogate of system cost with its uncertainty \cite{tuli2022}, or give a risk value to a learning agent or bandit \cite{ahmed2026,yamsani2026,potti2026,georgiades2026}. Risk can also come from a formula: Elmobark and Tamim \cite{elmobark2026} estimate the miss risk on each fog node analytically, and in their tests a safe heuristic had the lowest miss ratio.
+
+\textbf{Change over time.} Kalmani et al. \cite{kalmani2026} set queue priorities from a calibrated risk. On later data the calibration error rose and the benefit over earliest-deadline-first almost disappeared (74.51\% against 74.53\% missed). Puranik and Sonare \cite{puranik2026} score the last forecast error at run time and found no significant gain. Theory offers ways to switch between predictions and classical algorithms \cite{antoniadis2025}.
+
+\textbf{Is learning needed?} Christofidi et al. \cite{christofidi2023} show that repeating the last value forecasts cloud usage about as well as a neural network. Korine Palli et al. \cite{palli2026} report that tuned node-set rules, which use the true latency model, beat reinforcement learning agents in their larger edge-cloud systems. Zakerian \cite{zakerian2026} finds that language-model agents help a scheduling heuristic only under changing load, while Nava et al. \cite{nava2025} report gains from learned latency over a heuristic scheduler. Closest to our work, Ghahramani et al. \cite{ghahramani2026} place a heuristic, a regression model and a learned ranking in one bidding rule for factory machines. Their bids are cost scores, the learned models use extra inputs, and there is no cloud.
+
+Table~\ref{tab:closest} compares the closest works with ours. We found no study that places a learned and a formula-based probability of a deadline miss in the same dispatch rule, tunes both alike and calibrates the formula.
+
+\begin{table}[t]
+\caption{Closest Works}
+\label{tab:closest}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.55cm}p{3.05cm}ccc@{}}
+\toprule
+Work & Estimate for each target & Learned & Formula & Same rule \\
+\midrule
+\cite{sonmez2021} & Success or failure & Yes & No & -- \\
+\cite{vinitha2026} & Latency with upper bound & Yes & No & -- \\
+\cite{elmobark2026} & Miss probability & No & Yes & -- \\
+\cite{ghahramani2026} & Cost bid & Yes & Yes & Yes \\
+This paper & Miss probability & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System and Risk Estimates}
+
+\subsection{System model}
+
+Fig.~\ref{fig:system} shows the system. It has five fog nodes with speeds of 2000 to 6000~MIPS and link delays of 1 to 3~ms, following \cite{azizi2022,pakmehr2026}. Each node runs one task at a time, first come, first served. The cloud (10,000~MIPS) has ample capacity but is reached through a shared 50~Mbps uplink and an added delay of 60~ms. Cloud delays to users of 20~ms and more have been measured \cite{xu2021}, so 60~ms stands for a more distant region. At most 20\% of tasks may go to the cloud, which models a cost limit. The limit is enforced over time with a small allowance for bursts of ten tasks. The system is simulated with discrete events in SimPy.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=1.6mm]},
+ box/.style={draw=black!60,rounded corners=1.5pt,align=center,inner sep=3pt,minimum height=6.5mm},
+ risk/.style={box,fill=black!8}]
+\node[box] (iot) {IoT tasks\\size, deadline};
+\node[risk,right=6mm of iot,yshift=6mm] (ml) {Learned risk\\(Random Forest)};
+\node[risk,right=6mm of iot,yshift=-6mm] (fo) {Formula risk\\(log-normal)};
+\node[box,right=30mm of iot] (rule) {Dispatch rule\\threshold $\theta$};
+\node[box,right=5.5mm of rule,yshift=6mm] (fog) {5 fog nodes\\with queues};
+\node[box,right=5.5mm of rule,yshift=-6mm] (cl) {Cloud via\\shared uplink};
+\draw[->] (iot.east) -- ++(2.5mm,0) |- (ml.west);
+\draw[->] (iot.east) -- ++(2.5mm,0) |- (fo.west);
+\draw[->] (ml.east) -- ++(1.8mm,0) |- ([yshift=1mm]rule.west);
+\draw[->] (fo.east) -- ++(1.8mm,0) |- ([yshift=-1mm]rule.west);
+\draw[->] (rule.east) -- ++(3mm,0) |- (fog.west);
+\draw[->] (rule.east) -- ++(3mm,0) |- (cl.west);
+\draw[->,dashed] (fog.north) -- ++(0,3.5mm) -| node[pos=0.25,above]{speed, waiting work} (ml.north);
+\end{tikzpicture}
+\caption{System overview. In each run, exactly one of the two risk estimates (grey) feeds the dispatch rule. Node state is available to both.}
+\label{fig:system}
+\end{figure}
+
+A task $k$ has a known mean duration $e_k$ on a reference node, a known coefficient of variation $c_k$ and an absolute deadline $d_k$. The scheduler does not know the true duration. For the trace, $e_k$ and $c_k$ come from past calls of the same function.
+
+\subsection{Formula risk}
+
+For task $k$ at time $t$, the formula first estimates the mean $m$ and the variance $v$ of the time until the task completes on fog node $n$ with speed $s_n$:
+\begin{equation}
+m = B_n + \frac{e_k}{s_n}, \qquad v = V_n + \Big(\frac{c_k e_k}{s_n}\Big)^{2},
+\end{equation}
+where $B_n$ is the expected waiting work in seconds, including the rest of the running task, and $V_n$ is the summed variance of these tasks. For the cloud, $B_n$ is the waiting time and sending time at the uplink, and $V_n$ is zero. The time left is $r = d_k - t - \ell_n$ with link delay $\ell_n$. If the completion time is log-normal with this mean and variance, the risk is
+\begin{equation}
+p_{kn} = \Phi\!\left(\frac{\ln m - \sigma^2/2 - \ln r}{\sigma}\right), \qquad \sigma^2 = \ln\!\Big(1+\frac{v}{m^2}\Big),
+\end{equation}
+where $\Phi$ is the standard normal distribution function. If $r \le 0$, the risk is 1. A log-normal sum is an approximation, and the test data do not follow it exactly.
+
+The formula is only as good as $e_k$ and $c_k$, so we use two fits. The \emph{plain} fit takes the ordinary average and standard deviation of past durations, which a few very long calls can distort. The \emph{log-normal} fit takes both values from the mean and variance of the logarithms of the same durations. Both are also tested with \emph{calibration}: an isotonic function \cite{zadrozny2002} that maps the formula risk to the observed miss rate.
+
+\subsection{Learned risk}
+
+The learned risk is a Random Forest \cite{breiman2001} with 60 trees. It has 12 inputs for each task and target: expected run time, coefficient of variation, time left, expected slack after completion, ratio of time left to expected completion time, waiting work, number of waiting tasks, elapsed time of the running task, node speed, link delay, sending time, and whether the target is the cloud. All are known at dispatch. One forest is trained on the plain duration values and one on the log-normal values.
+
+Training data come from days 1 to 7 of the trace, simulated at loads of 40\% to 100\%. Tasks are placed at random, so that outcomes are seen on all targets and not only on those that a particular scheduler prefers. The forest is fitted on 100,000 tasks, the minimum leaf size is chosen on 40,000 further tasks, and isotonic calibration uses another 40,000. The calibrated formulas are fitted on the same calibration tasks.
+
+\textbf{How equal is the information?} Both estimates use the same duration values, node state and network state. Two details differ. The forest receives the number of waiting tasks and the elapsed time as inputs of their own, which the formula uses only through $B_n$ or not at all. The formula uses the summed variance $V_n$, which the forest does not receive.
+
+\subsection{Dispatch rules and thresholds}
+\label{sec:rule}
+
+Every 10~ms, waiting tasks are placed in order of deadline.
+
+\textbf{Rule A} (main rule) takes the fog node with the lowest risk if that risk is below a threshold $\theta$. Otherwise it uses the cloud if the cloud is safer and the limit allows it, and else the same fog node. A low $\theta$ therefore uses the cloud early, and a high $\theta$ keeps tasks in the fog.
+
+\textbf{Rule B} takes the target with the earliest estimated finish among all fog nodes and the cloud whose risk is below $\theta$. If there is none, it takes the lowest risk. This is close to the screening step in \cite{vinitha2026,georgiades2026}.
+
+A shared threshold is not neutral, because the same value means different things for differently calibrated estimates. Each method therefore gets its own threshold for each rule and workload. It is the value with the fewest misses among 11 candidates from 0 to 0.7, on 26 blocks of days 1 to 7 on which no forest was trained. Every risk method receives the same number of tuning runs.
+
+\section{Experimental Design}
+
+\subsection{Workloads}
+
+The main workload is the Azure Functions Invocation Trace 2021 \cite{zhang2021}. It is cut into blocks of 5000 successive calls. Days 1 to 7 are used for training and tuning, and all 78 blocks of days 8 to 14 for testing. We keep the real arrival pattern and durations of a block and stretch time so that the average load is 70\% of fog capacity. The trace has no deadlines or data sizes. We set the deadline to 1.5 to 5 times the plain mean duration plus 100~ms, and the data size to 0.02 to 0.30~MB, both uniform. The second workload is synthetic, with Poisson arrivals and the short and long task classes of \cite{azizi2022}. Its durations are log-normal, as the formula assumes.
+
+\subsection{Changes during a run}
+
+Condition C0 has no change. In C1 to C8, one change starts at mid-run, and misses are counted in the second half:
+C1, other functions dominate;
+C2, the fastest node slows to 40\% of its speed and the scheduler is not told;
+C3, all node speeds change and the scheduler is told;
+C4, the cloud delay rises from 60 to 300~ms;
+C5, tasks, estimates and deadlines shrink to 20\%;
+C6, deadlines shrink to 40\%;
+C7, durations are 2.5 times longer than estimated;
+C8, durations receive extra noise with a coefficient of variation of 2.
+Models and thresholds are not refitted after a change, because an operator would not know that it was coming.
+
+\subsection{Hypotheses and freeze}
+
+The \emph{lead} of learning is the miss rate with the formula minus the miss rate with the learned risk, in percentage points on the same block. A positive lead favours learning. We test three hypotheses under rule A:
+
+\begin{itemize}
+\item \textbf{H1.} With no change, learned risk gives fewer misses than the stronger uncalibrated formula, each at its own threshold.
+\item \textbf{H2.} The lead over the plain formula is smaller at own thresholds than at a shared threshold of 0.5.
+\item \textbf{H3.} After a change, learned risk gives fewer misses than the stronger uncalibrated formula (eight tests).
+\end{itemize}
+
+The stronger formula is the one with fewer misses in tuning. This was the plain fit, by a very small margin (19.43\% against 19.45\%), so results for the log-normal fit are always shown beside it. An earlier version of the plan used $\theta=0.5$ for every method. Tuning runs on days 1 to 7 showed that this value was poor, and the hypotheses were restated. The plan, code, models and thresholds were then frozen before any scheduling run on days 8 to 14. No setting was changed afterwards.
+
+\subsection{Statistics}
+
+The unit of analysis is the block. For the hypotheses, each block is run with five draws of deadlines and data sizes, and the five miss rates are averaged. Other experiments use 30 of the blocks, or 30 seeds on synthetic load, with one draw. Every method replays the same task stream. The first 10\% of tasks are warm-up and are not counted.
+
+We report the mean lead with a 95\% bootstrap interval, the two-sided Wilcoxon signed-rank test \cite{wilcoxon1945} and Cohen's $d$ for paired data. Holm's method \cite{holm1979} corrects the eight tests of H3 and the tests within each other experiment. A hypothesis is supported only if the test is significant at 5\% \emph{and} the interval lies above zero. In the other comparisons, we call a lead \emph{clear} if it is also at least 0.5 points, the smallest difference that we consider relevant.
+
+\subsection{Other schedulers}
+
+Simple baselines are first come, first served (FCFS), earliest deadline first (EDF), Round Robin, least-loaded, greedy earliest finish and cloud only. Published methods are PSG-M \cite{azizi2022}, a safe heuristic in the style of \cite{elmobark2026}, the two-stage method \cite{sonmez2021} and UCTAS \cite{vinitha2026} without its thermal part. The last two are our re-implementations. For \cite{sonmez2021} we followed the authors' public code, and for \cite{vinitha2026} we had to define a risk term that the paper leaves open. A scheduler that knows the true durations serves as a reference. It places one task at a time, so it is not an optimum.
+
+\section{Results}
+
+\subsection{No change: no supported lead}
+
+Table~\ref{tab:tests} gives the main tests. With no change, learning missed 0.27 points fewer deadlines than the plain formula, but the interval includes zero and H1 is not supported. The rank test alone is significant ($p=0.006$). Learning was ahead in 51 of 78 blocks by small amounts, while a few large losses pulled the mean down. Against the log-normal formula the lead was 0.35 points [0.00, 0.69], which is borderline and below 0.5 points.
+
+\begin{table}[t]
+\caption{Main Tests: Learned Risk Against the Plain Formula, Rule A, 78 Trace Blocks. Lead in Points, Higher Favours Learning}
+\label{tab:tests}
+\centering
+\footnotesize
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & Condition & Lead [95\% CI] & $p$ & $d$ & Blocks$^{\mathrm{a}}$ & Supp. \\
+\midrule
+\csname @@input\endcsname tables/tests 
+\bottomrule
+\multicolumn{7}{@{}p{8.3cm}@{}}{\rule{0pt}{2.4ex}$^{\mathrm{a}}$Blocks with a positive / negative value. Holm-corrected $p$ in H3. The H2 value is the lead at $\theta=0.5$ minus the lead at own thresholds.}
+\end{tabular}
+\end{table}
+
+\subsection{The threshold and calibration decide the comparison}
+
+At a shared threshold of 0.5, learning led the plain formula by 1.63 points [1.13, 2.19]. A study that stopped there would report a clear win for learning. With own thresholds, 1.36 of these points disappeared, which supports H2.
+
+Table~\ref{tab:threshold} shows why. At $\theta=0.5$, every method keeps most tasks in the fog and sends only 8\% to 9\% to the cloud, although 20\% is allowed. The tuned thresholds lie between 0 and 0.02 and bring the cloud share to 16\% to 20\%. All six methods gain, and the plain formula gains most (3.5 points).
+
+Calibration has a similar effect without any tuning. At the same shared threshold of 0.5, the calibrated plain formula misses as many deadlines as the forest (lead of learning $-$0.01 points [$-$0.30, 0.28]). The large lead over the plain formula therefore reflects a badly scaled probability rather than knowledge that only the forest has. The lead over the log-normal formula was small at 0.5 (0.34 points) and did not change with tuning (0.35), so this finding concerns the plain formula only. Fig.~\ref{fig:threshold} shows the lead at all shared thresholds. Its sign depends on the threshold.
+
+\begin{table}[t]
+\caption{Deadline Misses and Cloud Share With No Change, 78 Trace Blocks, \%. Fewer Misses Are Better}
+\label{tab:threshold}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Shared $\theta=0.5$} & \multicolumn{2}{c}{Own threshold} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Risk estimate & Misses & Cloud & Misses & Cloud \\
+\midrule
+\csname @@input\endcsname tables/threshold 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/lead_by_threshold.pdf}
+\caption{Lead of learned risk over each formula by threshold, no change. Bars are 95\% intervals, from 30 blocks for 0.02 to 0.3 and from 78 blocks for 0.5 and own thresholds.}
+\label{fig:threshold}
+\end{figure}
+
+\subsection{After a change: four of eight}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/leads_by_change.pdf}
+\caption{Lead of learned risk by change, rule A, own thresholds. Bars are 95\% intervals over 78 trace blocks. Each forest receives the same duration values as the formula that it is compared with.}
+\label{fig:changes}
+\end{figure*}
+
+H3 is supported for a new task mix, a hidden slowdown, longer durations and more noise, with leads of 0.48 to 1.20 points (Table~\ref{tab:tests}). In three of these, the estimates that both sides receive have become wrong in a way that the scheduler is not told. The lead for more noise is below 0.5 points. H3 is not supported when speeds change with notice, when the cloud delay rises, or when tasks or deadlines shrink. For the cloud delay the mean favours the formula ($-$0.92 points), because of a few blocks with large losses; the median is close to zero.
+
+Fig.~\ref{fig:changes} adds the other three formulas. The log-normal formula gives the same four clear leads. The two calibrated formulas differ. Learning has no clear lead over the calibrated plain formula in any of the nine conditions. Over the calibrated log-normal formula it keeps a clear lead in three: task mix (1.15), hidden slowdown (0.94) and more noise (0.60). The answer to our question thus depends on which formula is used, and no single one stands for all.
+
+\subsection{Better predictions, similar schedules}
+
+We also compared the estimates alone, on tasks placed at random, with the Brier score \cite{brier1950} (lower is better). Table~\ref{tab:brier} gives the results. The forest was more accurate than the plain formula in seven of nine conditions, by a similar amount in most of them, yet its scheduling lead in these seven varied from 0.25 to 1.20 points. It was less accurate after the cloud delay rose and when tasks became small, two situations that its training data did not contain. A gradient boosting model predicted slightly better than the forest in all nine conditions. We did not test it as a scheduler.
+
+\begin{table}[t]
+\caption{Brier Score of the Risk Estimates, Plain Duration Values, 30 Trace Blocks (Lower Is Better)}
+\label{tab:brier}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & & Formula, & Random \\
+Condition & Formula & calibrated & Forest \\
+\midrule
+\csname @@input\endcsname tables/brier 
+\bottomrule
+\end{tabular}
+\end{table}
+
+A better probability changes the schedule only when it changes the order of the targets or crosses the threshold. This may explain why accuracy and misses are so loosely linked here.
+
+\subsection{The dispatch rule matters more}
+\label{sec:rules}
+
+\begin{table}[t]
+\caption{Deadline Misses of All Methods With No Change at 70\% Load, 30 Blocks or Seeds, \% (Lower Is Better)}
+\label{tab:schedulers}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Azure trace} & Synthetic \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Method & Rule A & Rule B & Rule A \\
+\midrule
+\csname @@input\endcsname tables/schedulers 
+\bottomrule
+\multicolumn{4}{@{}p{8.2cm}@{}}{\rule{0pt}{2.4ex}$^\ast$Our re-implementation. On synthetic load both fits of the formula are the same. Methods below the line do not use rules A or B.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:schedulers} compares all methods. With no change, rule B lowered the misses of every risk estimate on the trace by 1.9 to 3.1 points, while the six estimates differ from each other by at most 1.3 points under either rule. Learning had no clear lead under rule B in any condition, and with plain values its mean was behind the plain formula in all nine. How risk was used thus mattered more than how it was estimated.
+
+On the trace, greedy earliest finish (27.6\%) and UCTAS (27.5\%) missed about 2 points fewer deadlines than learned risk under rule A (29.6\%). The intervals of these differences exclude zero, but the rank test does not find them ($p>0.4$), so they come from a minority of blocks. In any case, our main rule is not shown to be better than either. On synthetic load the order reverses: the risk methods miss 1.5\% to 1.6\%, UCTAS 4.4\% and greedy 4.5\%.
+
+\subsection{Where the formula was better}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/load_and_cap.pdf}
+\caption{Lead of learned risk by load and by cloud limit, trace, 30 blocks, no change. Thresholds were tuned at 70\% load and a 20\% limit. Bars are 95\% intervals.}
+\label{fig:load}
+\end{figure}
+
+Fig.~\ref{fig:load} varies the load and the cloud limit. No load level gave a clear difference on the trace. With a cloud limit of 5\%, learning was clearly better than the plain formula (0.82 points) but not than the log-normal one. With no cloud limit, the plain formula was clearly better with no change (2.40 points) and in five of the eight changes, by 0.97 to 6.26 points.
+
+On synthetic load, whose durations follow the assumption of the formula, the uncalibrated formula was clearly better at 90\% load (0.74 points), under moderate and heavy bursts (0.96 and 3.02 points) and in three of the eight changes. Learning was clearly better in one, the rise in cloud delay (0.52 points). An exploratory check, written after the results were known, agrees with the burst result: on the trace, learning did worse in blocks with more bursty arrivals, against all four formulas (rank correlation $-$0.24 to $-$0.41).
+
+Node failures, cloud delays of 20 to 200~ms, delay jitter and systems of 10, 20 and 40 nodes gave no clear difference.
+
+\subsection{What the forest uses, and what it costs}
+
+We changed the forest in four ways on 30 blocks. Removing its calibration, training on both sets of duration values, and training on varied cloud delays made no clear difference. Removing the two inputs that contain the estimated completion time \emph{improved} the forest by 1.31 points when nothing changed (corrected $p=0.013$), but made no clear difference in the two changes tested (C4 and C7). Giving the forest this part of the formula did not help it. Forests trained on 100 to 10,000 tasks were not significantly worse than the full one.
+
+A placement decision took about 0.15~ms with the forest and 0.05~ms with the formula. Both are small next to the task durations. With no change, energy per task differed by about 1\% between learned and formula risk. The mean response time was lowest for the calibrated plain formula (18.3~s, against 18.8~s for the forest and 20.1~s for the plain formula). Energy and response time were not tested for significance.
+
+\subsection{Checking the forest at run time}
+
+If the formula is sometimes better, a scheduler could switch to it when the forest becomes unreliable. We tested a check that keeps the last 50 outcomes on each target and compares the Brier scores of both estimates on them. A target uses the formula once the forest is worse by more than 0.02, and returns to the forest when it is no longer worse. On 30 trace blocks, over C0 to C8, the check changed the miss rate by between 0.05 points more and 0.70 points fewer than the forest alone. No difference was significant after correction. We found no reliable benefit.
+
+\section{Discussion}
+
+\textbf{When does learning beat the formula?} In this system, it does so after some changes, namely a new task mix, a hidden slowdown, longer durations and more noise. The gain is about one point or less and mostly against a formula that is not calibrated. It does not do so reliably when nothing changes, under rule B, or when the cloud is not limited.
+
+\textbf{Which formula is the baseline?} Three choices that are often left unreported each decided whether learning appeared to win: the threshold, the fit of the duration values and calibration. We suggest that studies of learned schedulers (i) tune the baseline with the same procedure and budget as the learned method, (ii) calibrate it on the same data, (iii) show more than one reasonable fit, and (iv) place both estimates in the same dispatch rule. None of this needs new data, and the calibration step is a one-dimensional fit.
+
+\textbf{Practical advice.} An operator with past durations can start with the calibrated plain formula. With no change it had the lowest mean miss rate of the six risk estimates, it needs only a small lookup table at run time, and it can be explained. The next effort is probably better spent on the dispatch rule than on a learned risk. A learned risk is worth testing where task mix, durations or speeds drift without notice.
+
+\subsection*{Threats to validity}
+
+\textbf{Simulation.} Durations and arrivals are real, but deadlines, data sizes, node speeds and the cloud limit are our choices. Results on hardware may differ. Energy is modelled, not measured.
+
+\textbf{Test period.} The test days were harder than the tuning days: the plain formula missed 19.4\% in tuning and 29.7\% in testing. In 19 of the 78 blocks even perfect knowledge missed more than half of the deadlines. Without these blocks, the four supported leads in H3 are larger and H1 remains unsupported.
+
+\textbf{Dependence.} Neighbouring blocks may be related. Resampling groups of six neighbouring blocks leaves the conclusions unchanged for H1, H2 and seven of the eight changes. For the cloud delay, the interval then lies below zero, in favour of the formula.
+
+\textbf{Information.} The inputs of the two estimates are not identical (Section~III-C). A forest that also receives the variance of the waiting work was not tested.
+
+\textbf{Disclosure.} Call counts and mean durations per function of days 8 to 14 were seen while the blocks were chosen, before the freeze. No scheduling run had used them. The known mean and variation of each function include 16 of the 26 tuning blocks.
+
+\textbf{Scope.} We tested one learned model as a scheduler, and thresholds tuned for one load, one cloud limit and five nodes. UCTAS and the two-stage method may perform differently in their original form.
+
+\section{Conclusion}
+
+We compared a learned and a formula-based probability of missing a deadline inside the same fog scheduler. With no change in the system, the learned risk had no supported lead. Most of its apparent lead over the plain formula came from an untuned threshold, and calibrating that formula left no clear lead in any condition. Learning helped after four of eight changes, by 0.5 to 1.2 points. The dispatch rule mattered more than the source of the risk. Learned risk may still be useful where conditions drift unnoticed, but it should first have to beat a formula that has been tuned and calibrated with equal care. Next steps are a learned risk under rule B with inputs suited to it, retraining during operation, and tests on real fog hardware.
+
+\section*{Code and Data}
+{\raggedright Code, test plan, freeze record and the results of all runs: \url{https://github.com/priyanshuraj1024/fog-sla-violation-prevention}. The trace is published by Microsoft Azure under a CC-BY licence.\par}
+
+\section*{Acknowledgment}
+% IEEE requires this disclosure. TODO: the authors check that it describes the final use correctly, and add the guide and college here.
+Claude (Anthropic), an AI system, was used to help plan the study and review the literature, to write the simulation and analysis code, to produce the figures and to draft the text of all sections of this paper. The authors are responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
