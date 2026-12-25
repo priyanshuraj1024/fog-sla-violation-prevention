@@ -65,7 +65,7 @@ Earlier versions of each document are kept beside the current one. The version t
 - [x] Step 3: proposal and faculty brief
 - [x] Step 4: simulator, risk predictor, scheduler, baselines and dashboard (Python, SimPy, scikit-learn, Matplotlib, Streamlit)
 - [x] Step 5: experiments and statistical analysis
-- [ ] Step 6: project guide
+- [x] Step 6: project guide
 
 ## Branches
 
