@@ -27,21 +27,33 @@ flowchart LR
 
 1. A calibrated Random Forest and a simple formula each estimate the probability that a task misses its deadline on each node.
 2. The scheduler takes tasks in earliest-deadline-first order and places each one using the estimate under test. The rule stays the same, so any difference comes from the estimate.
-3. The formula is fitted in two ways: with the plain average and spread of past durations, and with a lognormal fit.
-4. A secondary experiment adds a run-time check that scores both estimates on each node and switches to the more reliable one.
+3. The formula is fitted in two ways: with the plain average and spread of past durations, and with a log-normal fit.
+4. A secondary experiment adds a run-time check that scores both estimates on each node and switches to the more reliable one. It gave no reliable benefit.
 
-Predicting a violation before placement is not new, and neither is comparing learning with a heuristic. The contribution is limited to a controlled comparison of a learned and a formula-based miss probability inside one fog scheduling rule. In an early test on ten tuning seeds, the run-time check did not pass its preset mark, and the learned estimate was clearly ahead of the plain formula in 16 of 18 comparisons but ahead of the better-fitted one in only 4. These are not final results.
+Predicting a violation before placement is not new, and neither is comparing learning with a heuristic. The contribution is limited to a controlled comparison of a learned and a formula-based miss probability inside one fog scheduling rule. 
 
-## Planned evaluation
+## Main results
+
+Final tests: 38,868 simulated runs, with 78 unused blocks of the Azure Functions trace for the hypotheses. A lead is the drop in missed deadlines, in percentage points, when the learned estimate replaces the plain formula.
+
+- With no change during the run, the lead of learning is not supported (0.27 points, 95% interval -0.12 to 0.64).
+- With a shared risk threshold of 0.5, the lead was 1.63 points. Tuning each method's own threshold removed 1.36 of them.
+- After a change, learning led in four of eight cases, by 0.5 to 1.2 points.
+- Against the plain formula with calibration, learning had no clear lead.
+- Greedy scheduling did at least as well as the risk-based rule on the trace, so this project does not claim the best scheduler.
+
+Everything is simulated. Details are in Section 7.1 of the proposal.
+
+## Evaluation
 
 | Item | Plan |
 |---|---|
 | Baselines | Round Robin, least-loaded, cloud-only, EDF, earliest finish time, formula risk without ML (two fits), published methods re-implemented, and an oracle as upper reference |
 | Workloads | Synthetic load and the Azure Functions 2021 trace |
 | Conditions | Load, noise, bursts, network delay and jitter, node slowdown and failure, workload shift, number of nodes, energy and cost |
-| Statistics | 30 paired seeds, 95% confidence intervals, Wilcoxon tests with Holm correction, effect sizes |
+| Statistics | 78 trace blocks for the hypotheses and 30 paired seeds elsewhere, 95% confidence intervals, Wilcoxon tests with Holm correction, effect sizes |
 
-The design and the fixed hypotheses are in [Test_Plan_v4.docx](step2-test-methods/Test_Plan_v4.docx) and its [Addendum 1](step2-test-methods/Test_Plan_v4_Addendum_1.docx). The research questions are in [Project_Proposal_v7.docx](step3-proposal/Project_Proposal_v7.docx).
+The design and the fixed hypotheses are in [Test_Plan_v4.docx](step2-test-methods/Test_Plan_v4.docx) and its [Addendum 1](step2-test-methods/Test_Plan_v4_Addendum_1.docx). The research questions are in [Project_Proposal_v8.docx](step3-proposal/Project_Proposal_v8.docx).
 
 ## Repository layout
 
