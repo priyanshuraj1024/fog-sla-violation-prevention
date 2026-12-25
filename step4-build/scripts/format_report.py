@@ -31,7 +31,7 @@ for t in d.tables:
                 for r in p.runs: r.font.size=Pt(9);r.font.bold=(i==0) or r.font.bold
 for p in d.paragraphs:
     if p.text.startswith('Table '): p.paragraph_format.keep_with_next=True
-W=[2.0,4.4,3.6,1.4,1.5,1.7,2.0]
+W=[1.9,3.6,3.5,1.4,1.2,1.5,1.8,2.0]
 t=d.tables[0];t.autofit=False
 for g,w in zip(t._tbl.tblGrid.findall(qn('w:gridCol')),W): g.set(qn('w:w'),str(int(w*567)))
 for row in t.rows:

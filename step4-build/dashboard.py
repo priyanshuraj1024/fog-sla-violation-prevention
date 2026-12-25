@@ -53,11 +53,12 @@ def simulate(kind, condition, seed, load, cap, method):
 def simulator_page():
     st.title("Fog scheduling simulator")
     st.caption("Every method replays the same 5,000 tasks: same arrivals, sizes, deadlines and durations.")
-    have_trace, have_models = TRACE_FILE.exists(), (MODEL_DIR / "tracelog_uctas.joblib").exists()
+    have_trace = TRACE_FILE.exists()
     with st.sidebar:
         st.header("Settings")
         kinds = {"synthetic": "Synthetic tasks"} | ({"tracelog": "Azure Functions trace"} if have_trace else {})
         kind = st.selectbox("Workload", list(kinds), format_func=kinds.get)
+        have_models = (MODEL_DIR / f"{kind}_uctas.joblib").exists()
         allowed = [c for c in CONDITIONS if kind == "synthetic" or c not in SYNTHETIC_ONLY]
         condition = st.selectbox("Event at mid-run", allowed, format_func=CONDITIONS.get)
         load = st.slider("Average load, % of fog capacity", 40, 110, 70, 5) / 100
@@ -70,7 +71,7 @@ def simulator_page():
                             default=[m for m in ("learned", "formula", "greedy") if m in options],
                             max_selections=4)
     if not have_models:
-        st.info("Learned methods are hidden because no trained models were found. Run scripts/train.py first.")
+        st.info("Learned methods are hidden because no trained models were found. Run: python scripts/train.py synthetic")
     if not chosen:
         st.stop()
     with st.spinner("Simulating"):
