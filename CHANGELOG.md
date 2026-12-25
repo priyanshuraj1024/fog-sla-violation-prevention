@@ -14,10 +14,10 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 | step2-test-methods/Test_Methodology_Survey | v2 | 2026-12-23 | v1 |
 | step2-test-methods/Test_Plan | v4 with Addendum 1 | 2026-12-24 | v1, v2, v3 |
 | step2-test-methods/feasibility_check | v1 (planning only) | 2026-12-23 | - |
-| step3-proposal/Project_Proposal | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
-| step3-proposal/Faculty_Brief | v7 | 2026-12-24 | v1, v2, v3, v4, v5, v6 |
-| Review 1 slides (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
-| Review 1 questions and answers (online) | v6 | 2026-12-24 | v1, v2, v3, v4, v5 |
+| step3-proposal/Project_Proposal | v9 | 2026-12-25 | v1, v2, v3, v4, v5, v6, v7, v8 |
+| step3-proposal/Faculty_Brief | v9 | 2026-12-25 | v1, v2, v3, v4, v5, v6, v7, v8 |
+| Review 1 slides (online) | v8 | 2026-12-25 | v1, v2, v3, v4, v5, v6, v7 |
+| Review 1 questions and answers (online) | v8 | 2026-12-25 | v1, v2, v3, v4, v5, v6, v7 |
 | step4-build/docs/Gate_Results | v1, with Gate_Addendum v1 | 2026-12-24 | - |
 | step4-build/docs/Experiment_Results | v2 | 2026-12-25 | v1 |
 | step6-guide/Team_Guide | v1 | 2026-12-25 | - |
@@ -28,6 +28,8 @@ Project: Predictive SLA-Violation Prevention in Fog Computing
 - Added step4-build/docs/Experiment_Results_v1 with figures, tables and limits.
 - Experiment_Results v2 corrects v1: tuning removes the lead over the plain formula only, not over the log-normal one. It adds the plan's labels, the study of forest variants, response time, energy and cost, and a block analysis. No run changed.
 - Step 6: team guide v1 in plain English. Setup steps tested in a clean copy.
+- Proposal v8, faculty brief v8, Review 1 slides v7 and question sheet v7 carry the final results in place of the tuning figures. Slides 14 and 15 show the results.
+- Proposal v9, faculty brief v9, Review 1 slides v8 and question sheet v8 match results report v2. They correct v8 and v7: tuning removes most of the lead over the plain formula only, not over the log-normal formula. Energy, response time and training-data results are added to the proposal.
 
 ## 2026-12-24
 - Proposal v4 and faculty brief v4 now match test plan v2: hypotheses, limits on cloud use, baseline details, the go or no-go test and reference [25].

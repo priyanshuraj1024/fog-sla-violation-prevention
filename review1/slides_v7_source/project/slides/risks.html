@@ -1,0 +1,14 @@
+<section id="risks">
+<h2>Risks and limits</h2>
+<table style="font-size:28px">
+<tr><th style="width:42%">Risk</th><th style="width:58%">What we will do</th></tr>
+<tr><td>The answer is mostly negative</td><td>Lead with the clear finding: a fair setup removes most of the lead</td></tr>
+<tr><td>The comparison favours one side</td><td>Both got the same information, and settings were fixed first</td></tr>
+<tr><td>Tuning results shaped our hypotheses</td><td>Tested on unused trace days, after the code was frozen</td></tr>
+<tr><td>A greedy rule did at least as well on the real trace</td><td>Report it. We do not claim the best scheduler</td></tr>
+<tr><td>Results depend on simulation settings</td><td>Use published ranges and repeat the tests across several settings</td></tr>
+<tr><td>Deadlines and task sizes are our own choices</td><td>Say so, and publish the code and settings</td></tr>
+</table>
+<p class="lead" style="margin-top:32px;width:1560px"><b>Outside the scope:</b> physical devices, security and real deployment. Simulation results do not prove performance on a live network.</p>
+<aside>The first risk is that reviewers may see a mostly negative answer as weak. We think it is useful: it shows that a default setting can make learning look better than it is, and it tells people when they can skip machine learning. The comparison was fair by design, and the final tests used days we had not touched. On the real trace a simple greedy rule did at least as well as ours, and we say so. We accept the limits of simulation. Arrivals and durations are real, but deadlines, sizes and node speeds are ours.</aside>
+</section>

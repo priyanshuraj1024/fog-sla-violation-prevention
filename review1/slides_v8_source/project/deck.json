@@ -1,0 +1,69 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T10:13:57Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Review 1 (v8): Predictive SLA Violation Prevention in Fog Computing",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "problem",
+  "objectives",
+  "survey",
+  "schedulers",
+  "predictors",
+  "closest",
+  "gaps",
+  "architecture",
+  "predictor",
+  "scheduler",
+  "experiments",
+  "judging",
+  "check",
+  "changes",
+  "timeline",
+  "risks",
+  "status",
+  "references",
+  "references2",
+  "references3",
+  "references4"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Why fog tasks miss deadlines and what the project sets out to do",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "What published work does and where the gap is",
+   "start": "survey"
+  },
+  "s3": {
+   "description": "The proposed system, the risk estimates and the scheduling rule",
+   "start": "architecture"
+  },
+  "s4": {
+   "description": "How the method was tested, what the results show, and what comes next",
+   "start": "experiments"
+  }
+ },
+ "faces": {
+  "eb-garamond": {
+   "family": "EB Garamond",
+   "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap"
+  },
+  "public-sans": {
+   "family": "Public Sans",
+   "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap"
+  }
+ },
+ "designSystems": []
+}
